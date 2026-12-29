@@ -3,464 +3,993 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KORE Pulse Pro — Auriculares de alto rendimiento para gimnasio</title>
+  <title>KORE Pulse Pro — Audio de entrenamiento</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --ivory: #f6f5f2;
-      --paper: #ffffff;
-      --obsidian: #0e0f12;
-      --obsidian-2: #16181d;
-      --line: rgba(14,15,18,0.12);
-      --line-dark: rgba(255,255,255,0.12);
-      --muted: #666a73;
-      --muted-dark: #9ea3ad;
-      --accent: #c89b62;
-      --max: 1220px;
+      --canvas: #f7f6f3;
+      --surface: #ffffff;
+      --ink: #111112;
+      --ink-muted: #5c5a55;
+      --ink-soft: #7f7c75;
+      --line: #e5e2dc;
+      --dark: #0d0d0e;
+      --dark-surface: #171719;
+      --dark-line: rgba(255, 255, 255, 0.12);
+      --dark-muted: #a6a39d;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 10px;
+      --max: 1180px;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--ivory);
-      color: var(--obsidian);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--canvas);
+      color: var(--ink);
       line-height: 1.55;
-    }
-    h1, h2, h3, .serif {
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-weight: 400;
-      letter-spacing: -0.015em;
-      line-height: 1.05;
+      overflow-x: hidden;
     }
     a { color: inherit; text-decoration: none; }
-    button { font-family: inherit; cursor: pointer; }
-    .container { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    button { font-family: inherit; cursor: pointer; color: inherit; }
+    img { display: block; max-width: 100%; }
 
-    /* Navbar */
+    .container {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
     header {
-      position: sticky; top: 0; z-index: 40;
-      background: rgba(246,245,242,0.88);
-      backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(247, 246, 243, 0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--line);
     }
     .nav-inner {
-      height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
     }
-    .logo { font-weight: 700; letter-spacing: 0.24em; font-size: 14px; display: flex; align-items: center; gap: 8px; }
-    .logo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-    nav { display: flex; gap: 24px; align-items: center; }
-    nav button {
-      background: none; border: none; font-size: 13px; color: var(--muted);
-      padding: 6px 2px; border-bottom: 1.5px solid transparent; transition: all 0.2s;
+    .wordmark {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      background: none;
+      border: none;
+      padding: 0;
     }
-    nav button:hover, nav button.active { color: var(--obsidian); border-bottom-color: var(--obsidian); }
-    .bag-btn {
-      background: var(--obsidian); color: #fff; border: none; border-radius: 999px;
-      padding: 9px 16px; font-size: 12.5px; font-weight: 600; display: flex; align-items: center; gap: 8px;
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
     }
+    .nav-links button {
+      background: none;
+      border: none;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding: 6px 0;
+      transition: color 0.18s ease;
+    }
+    .nav-links button:hover,
+    .nav-links button.active {
+      color: var(--ink);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid var(--ink);
+      transition: opacity 0.18s ease, background 0.18s ease, color 0.18s ease;
+      white-space: nowrap;
+    }
+    .pill-dark {
+      background: var(--ink);
+      color: #ffffff;
+    }
+    .pill-dark:hover { opacity: 0.86; }
+    .pill-light {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--line);
+    }
+    .pill-light:hover { border-color: var(--ink); }
+    .pill-white {
+      background: #ffffff;
+      color: var(--ink);
+      border-color: #ffffff;
+    }
+    .pill-white:hover { opacity: 0.9; }
+    .pill-ghost-dark {
+      background: transparent;
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .pill-ghost-dark:hover { border-color: #ffffff; }
+
     .bag-count {
-      background: var(--accent); color: #0e0f12; border-radius: 999px; padding: 1px 7px; font-size: 11px; font-weight: 700;
+      margin-left: 6px;
+      font-size: 12px;
+      opacity: 0.8;
     }
+    .menu-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      align-items: center;
+      justify-content: center;
+    }
+    .mobile-menu {
+      display: none;
+      padding: 12px 24px 20px;
+      border-top: 1px solid var(--line);
+      background: var(--canvas);
+    }
+    .mobile-menu.open { display: grid; gap: 4px; }
+    .mobile-menu button {
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 12px 0;
+      font-size: 16px;
+      font-weight: 500;
+      border-bottom: 1px solid var(--line);
+    }
+    .mobile-menu button:last-child { border-bottom: none; }
 
     /* Pages */
     .page { display: none; }
     .page.active { display: block; }
-    .section { padding: 84px 0; }
-    .section.dark { background: var(--obsidian); color: #f6f5f2; }
-    .section.paper { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .eyebrow {
-      font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--accent); font-weight: 600; margin-bottom: 14px;
+    .band { padding: 88px 0; }
+    .band-sm { padding: 56px 0; }
+    .band-white {
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
     }
-    .h-xl { font-size: clamp(48px, 6.5vw, 88px); }
-    .h-lg { font-size: clamp(34px, 4vw, 54px); }
-    .lead { font-size: 17px; color: var(--muted); max-width: 580px; margin-top: 16px; }
-    .dark .lead { color: var(--muted-dark); }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 13px 26px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
-      border: 1px solid var(--obsidian); transition: all 0.2s;
+
+    h1, h2, h3 {
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.06;
     }
-    .btn-primary { background: var(--obsidian); color: #fff; }
-    .btn-primary:hover { opacity: 0.88; }
-    .btn-outline { background: transparent; color: var(--obsidian); }
-    .dark .btn-primary { background: #fff; color: var(--obsidian); border-color: #fff; }
-    .dark .btn-outline { color: #fff; border-color: var(--line-dark); }
-    .btn-accent { background: var(--accent); color: #0e0f12; border-color: var(--accent); }
+    .display { font-size: clamp(40px, 5.4vw, 66px); }
+    .title { font-size: clamp(30px, 3.8vw, 46px); }
+    .subtitle { font-size: clamp(22px, 2.4vw, 28px); letter-spacing: -0.02em; }
+    .lead {
+      font-size: 17px;
+      color: var(--ink-muted);
+      max-width: 500px;
+      margin-top: 18px;
+    }
+    .muted { color: var(--ink-muted); }
 
     /* Hero */
-    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center; padding: 54px 0 80px; }
-    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; align-items: center; }
-    .hero-price { font-size: 14px; color: var(--muted); margin-top: 14px; }
-    .hero-stage {
-      background: radial-gradient(circle at 50% 42%, #242730 0%, #0e0f12 72%);
-      border-radius: 28px; padding: 40px 28px 28px; color: #fff; position: relative; overflow: hidden;
+    .hero {
+      padding: 56px 0 72px;
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 48px;
+      align-items: center;
     }
-    .stage-badge {
-      display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 0.14em;
-      text-transform: uppercase; color: var(--muted-dark); margin-bottom: 12px;
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
     }
-    .finish-pills { display: flex; justify-content: center; gap: 10px; margin-top: 16px; }
-    .swatch {
-      display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.06);
-      color: #f6f5f2; font-size: 12px;
+    .hero-meta {
+      margin-top: 24px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      letter-spacing: 0.01em;
     }
-    .swatch.active { border-color: var(--accent); background: rgba(200,155,98,0.18); }
-    .dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.4); }
 
-    /* Grids */
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 38px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; align-items: center; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 32px; }
-    .card {
-      background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 28px;
+    /* Media frames */
+    .media-frame {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: #17181b;
+      aspect-ratio: 16 / 10;
     }
-    .dark .card { background: var(--obsidian-2); border-color: var(--line-dark); }
-    .stat-num { font-family: 'Instrument Serif', Georgia, serif; font-size: 46px; line-height: 1; color: var(--accent); }
-    .card h3 { font-size: 26px; margin: 12px 0 8px; }
-    .card p { font-size: 14px; color: var(--muted); }
-    .dark .card p { color: var(--muted-dark); }
-
-    /* Exploded layers */
-    .layer-btn {
-      width: 100%; text-align: left; padding: 14px 16px; border-radius: 12px;
-      border: 1px solid var(--line); background: var(--paper); margin-bottom: 10px;
-      display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 500;
+    .media-frame.tall { aspect-ratio: 4 / 3; }
+    .media-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
-    .layer-btn.active { border-color: var(--accent); background: #fff9f0; }
+    .media-frame .fallback-plate {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 35%, #2a2c31 0%, #101113 78%);
+    }
+    .media-frame.light-fallback .fallback-plate {
+      background: linear-gradient(135deg, #ece9e3 0%, #dad6ce 100%);
+    }
 
-    /* Specs table */
-    table { width: 100%; border-collapse: collapse; margin-top: 24px; font-size: 14px; }
-    th, td { text-align: left; padding: 14px 12px; border-bottom: 1px solid var(--line); }
-    th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); font-weight: 600; }
-    .dark th, .dark td { border-bottom-color: var(--line-dark); }
-    .highlight-col { background: rgba(200,155,98,0.09); font-weight: 600; }
+    /* Metric strip */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      padding: 48px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .metric-val {
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    .metric-label {
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    /* Pure typography 3-col */
+    .cols-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      margin-top: 44px;
+    }
+    .cols-3 h3 {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin-bottom: 10px;
+    }
+    .cols-3 p {
+      font-size: 15px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 56px;
+      align-items: center;
+    }
+
+    /* Dark showcase banner */
+    .dark-banner {
+      background: var(--dark);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      align-items: center;
+    }
+    .dark-banner-copy {
+      padding: 60px 56px;
+    }
+    .dark-banner-copy p {
+      margin-top: 16px;
+      font-size: 16px;
+      color: var(--dark-muted);
+      max-width: 420px;
+    }
+    .dark-banner-media {
+      height: 100%;
+      min-height: 380px;
+      position: relative;
+      background: #141416;
+    }
+    .dark-banner-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Quote */
+    .quote-band {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .quote-band blockquote {
+      font-size: clamp(24px, 3vw, 36px);
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      line-height: 1.24;
+    }
+    .quote-band cite {
+      display: block;
+      margin-top: 18px;
+      font-style: normal;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    /* Finish selector */
+    .swatch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .swatch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+    .swatch-btn.active { border-color: var(--ink); }
+    .swatch-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.16);
+    }
+
+    /* Layers */
+    .layer-list { margin-top: 28px; border-top: 1px solid var(--line); }
+    .layer-item {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: none;
+      border: none;
+      border-bottom: 1px solid var(--line);
+      padding: 18px 0;
+      text-align: left;
+      font-size: 15px;
+      color: var(--ink-muted);
+      transition: color 0.18s ease;
+    }
+    .layer-item.active {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .surface-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 36px;
+    }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; margin-top: 32px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 580px;
+      font-size: 14.5px;
+    }
+    th, td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+    }
+    th {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+    }
+    td.col-focus, th.col-focus {
+      background: var(--surface);
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Filter chips */
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .chip {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: transparent;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .chip.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
 
     /* Reviews */
-    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-    .chip {
-      padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line);
-      background: transparent; font-size: 12.5px; color: var(--muted);
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 32px;
     }
-    .chip.active { background: var(--obsidian); color: #fff; border-color: var(--obsidian); }
-    .stars { color: var(--accent); letter-spacing: 2px; font-size: 13px; margin-bottom: 8px; }
-    .rev-meta { font-size: 12px; color: var(--muted); margin-top: 12px; display: flex; justify-content: space-between; }
+    .review-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .review-card p { font-size: 15px; line-height: 1.55; }
+    .review-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--ink-soft);
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
 
     /* FAQ */
+    .faq-list { margin-top: 28px; border-top: 1px solid var(--line); }
     .faq-item { border-bottom: 1px solid var(--line); }
     .faq-q {
-      width: 100%; background: none; border: none; padding: 20px 0; text-align: left;
-      font-size: 16px; font-weight: 500; display: flex; justify-content: space-between; align-items: center;
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      text-align: left;
+      font-size: 15.5px;
+      font-weight: 500;
     }
-    .faq-a { display: none; padding: 0 0 20px; font-size: 14.5px; color: var(--muted); max-width: 780px; }
+    .faq-a {
+      display: none;
+      padding: 0 0 20px;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      max-width: 660px;
+    }
     .faq-item.open .faq-a { display: block; }
 
-    /* Forms */
-    input, textarea, select {
-      width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line);
-      font-family: inherit; font-size: 14px; background: #fff; color: var(--obsidian);
+    /* Accessories */
+    .acc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 32px;
     }
-    .form-grid { display: grid; gap: 12px; margin-top: 18px; }
+    .acc-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .acc-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
 
     /* Drawer */
     .overlay {
-      position: fixed; inset: 0; background: rgba(14,15,18,0.52); backdrop-filter: blur(4px);
-      z-index: 60; display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(13, 13, 14, 0.45);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      display: none;
     }
     .overlay.open { display: block; }
     .drawer {
-      position: fixed; top: 0; right: -440px; width: min(420px, 100%); height: 100%;
-      background: var(--paper); z-index: 70; padding: 24px; display: flex; flex-direction: column;
-      transition: right 0.28s ease; border-left: 1px solid var(--line);
+      position: fixed;
+      top: 0;
+      right: -440px;
+      width: min(420px, 100%);
+      height: 100%;
+      background: var(--surface);
+      z-index: 70;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.25s ease;
+      border-left: 1px solid var(--line);
     }
     .drawer.open { right: 0; }
-    .drawer-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .drawer-head button {
+      background: none;
+      border: none;
+      font-size: 24px;
+      line-height: 1;
+      color: var(--ink-muted);
+    }
     .drawer-body { flex: 1; overflow-y: auto; padding: 16px 0; }
-    .cart-item { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-    .qty { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; }
-    .qty button { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--line); background: #fff; }
-    .drawer-foot { border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 10px; }
-    .sum-line { display: flex; justify-content: space-between; font-size: 14px; }
-    .sum-total { font-size: 18px; font-weight: 700; }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .qty-row { display: inline-flex; align-items: center; gap: 10px; margin-top: 8px; }
+    .qty-row button {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--canvas);
+      font-size: 14px;
+    }
+    .drawer-foot {
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+      display: grid;
+      gap: 12px;
+    }
+    .promo-row { display: flex; gap: 8px; }
+    .promo-row input {
+      flex: 1;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 14px;
+      background: var(--canvas);
+    }
+    .sum-line { display: flex; justify-content: space-between; font-size: 14px; color: var(--ink-muted); }
+    .sum-total { font-size: 17px; font-weight: 600; color: var(--ink); padding-top: 4px; }
 
     /* Footer */
-    footer { background: var(--obsidian); color: var(--muted-dark); padding: 60px 0 36px; font-size: 13.5px; }
-    .foot-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 32px; padding-bottom: 36px; border-bottom: 1px solid var(--line-dark); }
-    footer h4 { color: #fff; font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 12px; }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 56px 0 40px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .foot-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--line);
+    }
+    footer h4 {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
     footer ul { list-style: none; display: grid; gap: 8px; }
-    footer ul button { background: none; border: none; color: var(--muted-dark); font-size: 13.5px; }
-    footer ul button:hover { color: #fff; }
+    footer ul button { background: none; border: none; color: var(--ink-muted); font-size: 13.5px; }
+    footer ul button:hover { color: var(--ink); }
+    .foot-bottom {
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--ink-soft);
+    }
 
-    @media (max-width: 900px) {
-      .hero-grid, .grid-3, .grid-2, .grid-4, .foot-grid { grid-template-columns: 1fr; }
-      nav { gap: 12px; overflow-x: auto; }
-      .nav-inner { height: auto; padding: 12px 0; flex-wrap: wrap; }
+    @media (max-width: 960px) {
+      .hero,
+      .split,
+      .dark-banner {
+        grid-template-columns: 1fr;
+      }
+      .dark-banner-copy { padding: 40px 28px; }
+      .dark-banner-media { min-height: 280px; }
+      .cols-3,
+      .reviews-grid,
+      .acc-grid,
+      .foot-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .metrics { gap: 20px; }
+      .band { padding: 64px 0; }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .menu-btn { display: inline-flex; }
+      .metrics { grid-template-columns: 1fr; padding: 32px 0; gap: 24px; }
+      .hero { padding: 36px 0 48px; gap: 32px; }
+      .container { padding: 0 18px; }
+      .surface-box { padding: 24px; }
     }
   </style>
 </head>
 <body>
   <header>
     <div class="container nav-inner">
-      <a href="#inicio" class="logo" onclick="go('inicio');return false;"><span class="logo-dot"></span> KORE AUDIO</a>
-      <nav id="topNav">
-        <button data-route="inicio" class="active">Inicio</button>
+      <button class="wordmark" onclick="go('inicio')">KORE</button>
+      <nav class="nav-links" id="desktopNav" aria-label="Navegación principal">
         <button data-route="producto">Producto</button>
-        <button data-route="comparativa">Comparativa</button>
-        <button data-route="resenas">Reseñas</button>
+        <button data-route="especificaciones">Especificaciones</button>
+        <button data-route="opiniones">Opiniones</button>
         <button data-route="soporte">Soporte</button>
       </nav>
-      <button class="bag-btn" onclick="openCart()">Bolsa <span class="bag-count" id="bagCount">0</span></button>
+      <div class="nav-actions">
+        <button class="pill-btn pill-dark" onclick="openCart()">Comprar<span class="bag-count" id="bagCount"></span></button>
+        <button class="menu-btn" aria-label="Abrir menú" onclick="toggleMobileMenu()">
+          <svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <line x1="1" y1="2" x2="17" y2="2" />
+            <line x1="1" y1="12" x2="17" y2="12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <button onclick="go('inicio'); toggleMobileMenu()">Inicio</button>
+      <button onclick="go('producto'); toggleMobileMenu()">Producto</button>
+      <button onclick="go('especificaciones'); toggleMobileMenu()">Especificaciones</button>
+      <button onclick="go('opiniones'); toggleMobileMenu()">Opiniones</button>
+      <button onclick="go('soporte'); toggleMobileMenu()">Soporte</button>
     </div>
   </header>
 
-  <!-- PÁGINA 1: INICIO -->
+  <!-- INICIO -->
   <main id="page-inicio" class="page active">
-    <section class="container hero-grid">
+    <section class="container hero">
       <div>
-        <div class="eyebrow">Ingeniería Acústica Deportiva · IPX7</div>
-        <h1 class="h-xl">Silencio absoluto. Fuerza en cada repetición.</h1>
-        <p class="lead">KORE Pulse Pro combina sujeción de titanio aeroespacial, cancelación adaptativa de hasta 46 dB y almohadillas lavables transpirables diseñadas para las sesiones más intensas.</p>
-        <div class="hero-cta">
-          <button class="btn btn-primary" onclick="addMainProduct()">Añadir KORE Pulse Pro · 249 €</button>
-          <button class="btn btn-outline" onclick="go('producto')">Explorar ingeniería</button>
+        <h1 class="display">Audio hecho para entrenar sin distracciones.</h1>
+        <p class="lead">KORE Pulse Pro reúne chasis de titanio fresado, sellado IP67 contra el sudor y cancelación de 42 dB en 248 gramos.</p>
+        <div class="hero-actions">
+          <button class="pill-btn pill-dark" onclick="addMainProduct()">Comprar por 249 €</button>
+          <button class="pill-btn pill-light" onclick="go('producto')">Ver detalle</button>
         </div>
-        <div class="hero-price">Envío 24 h gratuito · 30 días de prueba en el gimnasio · Garantía de 3 años</div>
+        <p class="hero-meta">Titanio cepillado · IP67 · 52 h de batería · Envío gratuito en 24 h</p>
       </div>
 
-      <div class="hero-stage">
-        <div class="stage-badge"><span>KORE Pulse Pro</span><span id="heroFinishName">Obsidiana Mate</span></div>
-        <svg id="heroSvg" viewBox="0 0 460 360" width="100%" aria-label="Auriculares KORE Pulse Pro">
-          <defs>
-            <linearGradient id="hpBand" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#3a3d45" />
-              <stop offset="50%" stop-color="#17191f" />
-              <stop offset="100%" stop-color="#0b0c0f" />
-            </linearGradient>
-            <linearGradient id="hpCup" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#2c2f36" />
-              <stop offset="100%" stop-color="#111317" />
-            </linearGradient>
-          </defs>
-          <!-- Shadow -->
-          <ellipse cx="230" cy="316" rx="126" ry="18" fill="rgba(0,0,0,0.45)" />
-          <!-- Headband -->
-          <path id="bandPath" d="M112 208 C108 92 162 42 230 42 C298 42 352 92 348 208" fill="none" stroke="url(#hpBand)" stroke-width="26" stroke-linecap="round" />
-          <path d="M142 98 C168 62 198 50 230 50 C262 50 292 62 318 98" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="2.5" stroke-linecap="round" />
-          <!-- Titanium forks -->
-          <path d="M112 190 L118 232" stroke="#c89b62" stroke-width="7" stroke-linecap="round" />
-          <path d="M348 190 L342 232" stroke="#c89b62" stroke-width="7" stroke-linecap="round" />
-          <!-- Left cup -->
-          <ellipse cx="136" cy="242" rx="44" ry="62" fill="#090a0c" />
-          <ellipse id="cupLeft" cx="116" cy="242" rx="34" ry="56" fill="url(#hpCup)" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" />
-          <ellipse cx="106" cy="242" rx="18" ry="30" fill="none" stroke="#c89b62" stroke-width="1.4" opacity="0.7" />
-          <!-- Right cup -->
-          <ellipse cx="324" cy="242" rx="44" ry="62" fill="#090a0c" />
-          <ellipse id="cupRight" cx="344" cy="242" rx="34" ry="56" fill="url(#hpCup)" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" />
-          <ellipse cx="354" cy="242" rx="18" ry="30" fill="none" stroke="#c89b62" stroke-width="1.4" opacity="0.7" />
-          <!-- Ear cushion highlights -->
-          <path d="M148 198 C164 218 164 266 148 286" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="4" stroke-linecap="round" />
-          <path d="M312 198 C296 218 296 266 312 286" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="4" stroke-linecap="round" />
-        </svg>
-        <div class="finish-pills">
-          <button class="swatch active" onclick="setFinish('obsidiana')"><span class="dot" style="background:#1c1e24"></span>Obsidiana</button>
-          <button class="swatch" onclick="setFinish('titanio')"><span class="dot" style="background:#d2cec6"></span>Titanio</button>
-          <button class="swatch" onclick="setFinish('bosque')"><span class="dot" style="background:#263c33"></span>Verde Bosque</button>
-        </div>
-      </div>
-    </section>
-
-    <section class="section paper">
-      <div class="container">
-        <div class="eyebrow">Tres pilares</div>
-        <h2 class="h-lg">Construidos para no moverse ni fallar.</h2>
-        <div class="grid-3">
-          <div class="card">
-            <div class="stat-num">IPX7</div>
-            <h3>Sellado contra sudor</h3>
-            <p>Membranas hidrofóbicas en cada rejilla acústica y almohadillas magnéticas lavables a mano tras cada sesión de alta intensidad.</p>
-          </div>
-          <div class="card">
-            <div class="stat-num">60 h</div>
-            <h3>Autonomía real</h3>
-            <p>Hasta 60 horas sin ANC y 42 horas con cancelación activa. Carga rápida USB-C: 10 minutos te dan 6 horas de entrenamiento.</p>
-          </div>
-          <div class="card">
-            <div class="stat-num">242 g</div>
-            <h3>Presión calibrada</h3>
-            <p>Diadema de tensión progresiva que se mantiene fija en sprints, saltos al cajón y press banca inclinado sin fatigar las sienes.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section dark">
-      <div class="container grid-2">
-        <div>
-          <div class="eyebrow">Firma acústica</div>
-          <h2 class="h-lg">Graves precisos, cero distorsión.</h2>
-          <p class="lead">Los transductores dinámicos de 40 mm con diafragma de berilio ofrecen pegada controlada para entrenar sin sacrificar nitidez vocal ni fatigar el oído durante sesiones largas.</p>
-          <div style="margin-top:24px;display:flex;gap:12px;">
-            <button class="btn btn-primary" onclick="go('comparativa')">Ver comparativa</button>
-            <button class="btn btn-outline" onclick="go('resenas')">Leer 420+ reseñas</button>
-          </div>
-        </div>
-        <div class="card">
-          <div class="stage-badge" style="margin-bottom:8px;"><span>Respuesta en frecuencia</span><span>20 Hz – 40 kHz</span></div>
-          <svg viewBox="0 0 420 170" width="100%">
-            <g stroke="rgba(255,255,255,0.08)" stroke-width="1">
-              <line x1="20" y1="30" x2="400" y2="30" /><line x1="20" y1="80" x2="400" y2="80" /><line x1="20" y1="130" x2="400" y2="130" />
-            </g>
-            <path d="M20 74 C60 66 95 62 135 80 C180 94 235 90 285 78 C335 66 365 72 400 84" fill="none" stroke="#c89b62" stroke-width="3" stroke-linecap="round" />
-            <text x="20" y="155" fill="#9ea3ad" font-size="11">20 Hz</text>
-            <text x="192" y="155" fill="#9ea3ad" font-size="11">1 kHz</text>
-            <text x="360" y="155" fill="#9ea3ad" font-size="11">20 kHz</text>
+      <figure class="media-frame">
+        <div class="fallback-plate" aria-hidden="true">
+          <svg viewBox="0 0 560 350" width="76%" fill="none">
+            <ellipse cx="280" cy="306" rx="140" ry="16" fill="rgba(0,0,0,0.45)" />
+            <path d="M168 188C164 82 214 40 280 40C346 40 396 82 392 188" stroke="#2f3136" stroke-width="26" stroke-linecap="round" />
+            <path d="M196 92C220 62 248 50 280 50C312 50 340 62 364 92" stroke="rgba(255,255,255,0.16)" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M168 176L173 218M392 176L387 218" stroke="#8e9094" stroke-width="8" stroke-linecap="round" />
+            <ellipse cx="186" cy="236" rx="44" ry="60" fill="#121316" />
+            <ellipse cx="168" cy="236" rx="34" ry="54" fill="#23252a" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" />
+            <ellipse cx="160" cy="236" rx="16" ry="26" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" />
+            <ellipse cx="374" cy="236" rx="44" ry="60" fill="#121316" />
+            <ellipse cx="392" cy="236" rx="34" ry="54" fill="#23252a" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" />
+            <ellipse cx="400" cy="236" rx="16" ry="26" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" />
           </svg>
         </div>
+        <img src="images/hero.jpg" alt="KORE Pulse Pro en estudio" onload="this.previousElementSibling.style.display='none'" onerror="this.style.display='none'" />
+      </figure>
+    </section>
+
+    <section class="container">
+      <div class="metrics">
+        <div>
+          <div class="metric-val">248 g</div>
+          <div class="metric-label">Peso con almohadillas transpirables</div>
+        </div>
+        <div>
+          <div class="metric-val">52 h</div>
+          <div class="metric-label">Autonomía real con carga rápida USB-C</div>
+        </div>
+        <div>
+          <div class="metric-val">IP67</div>
+          <div class="metric-label">Sellado completo frente a sudor y lluvia</div>
+        </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="band">
       <div class="container">
-        <div class="eyebrow">Atletas verificados</div>
-        <h2 class="h-lg">La elección de quienes entrenan en serio.</h2>
-        <div class="grid-3">
-          <div class="card"><div class="stars">★★★★★</div><p>"Por fin unos over-ear que no resbalan en burpees ni huelen a humedad a las dos semanas."</p><div class="rev-meta"><strong>Marcos D.</strong><span>CrossFit · Madrid</span></div></div>
-          <div class="card"><div class="stars">★★★★★</div><p>"La cancelación borra el ruido de las máquinas y la música del gimnasio por completo."</p><div class="rev-meta"><strong>Laura G.</strong><span>Fuerza · Valencia</span></div></div>
-          <div class="card"><div class="stars">★★★★★</div><p>"Cargo los cascos una vez al mes. Para mí el cambio frente a los modelos de plástico ha sido brutal."</p><div class="rev-meta"><strong>Diego P.</strong><span>Preparador físico</span></div></div>
+        <h2 class="title">Pensados para la sala, no para la vitrina.</h2>
+        <div class="cols-3">
+          <div>
+            <h3>Fijación constante</h3>
+            <p>La tensión calibrada de la diadema evita deslizamientos en press banca inclinado, saltos al cajón y series de sprints.</p>
+          </div>
+          <div>
+            <h3>Almohadillas lavables</h3>
+            <p>Fijación magnética desmontable en un segundo. Se aclaran con agua tibia y recuperan su tacto frío tras cada entreno.</p>
+          </div>
+          <div>
+            <h3>Cancelación adaptativa</h3>
+            <p>Hasta 42 dB de reducción sobre el ruido de sala, barras y música ambiental, con modo transparencia al pulsar la copa.</p>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <section class="band band-white">
+      <div class="container split">
+        <figure class="media-frame tall light-fallback">
+          <div class="fallback-plate" aria-hidden="true">
+            <svg viewBox="0 0 480 360" width="68%" fill="none">
+              <rect x="60" y="60" width="360" height="240" rx="16" fill="#c7c2b9" />
+              <circle cx="240" cy="145" r="44" fill="#232426" />
+              <path d="M196 146C196 112 216 92 240 92C264 92 284 112 284 146" stroke="#111112" stroke-width="10" stroke-linecap="round" />
+              <rect x="184" y="138" width="18" height="32" rx="8" fill="#111112" />
+              <rect x="278" y="138" width="18" height="32" rx="8" fill="#111112" />
+              <path d="M170 296C174 236 202 204 240 204C278 204 306 236 310 296" fill="#2b2c30" />
+            </svg>
+          </div>
+          <img src="images/gym.jpg" alt="Atleta entrenando con KORE Pulse Pro" onload="this.previousElementSibling.style.display='none'" onerror="this.style.display='none'" />
+        </figure>
+        <div>
+          <h2 class="title">Seis días a la semana. Una carga al mes.</h2>
+          <p class="lead">Diez minutos de carga por USB-C entregan 6 horas de audio continuo. Bluetooth 5.4 multipunto alterna sin cortes entre el móvil y el ordenador.</p>
+          <div class="hero-actions">
+            <button class="pill-btn pill-dark" onclick="go('especificaciones')">Comparar modelos</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container">
+        <div class="dark-banner">
+          <div class="dark-banner-copy">
+            <h2 class="title">Titanio fresado.</h2>
+            <p>Horquillas mecanizadas de una sola pieza unidas a espuma viscoelástica microperforada. Más ligero que un café. Hecho para durar años.</p>
+            <div class="hero-actions">
+              <button class="pill-btn pill-white" onclick="go('producto')">Explorar materiales</button>
+            </div>
+          </div>
+          <div class="dark-banner-media">
+            <div class="fallback-plate" aria-hidden="true">
+              <svg viewBox="0 0 460 360" width="80%" fill="none">
+                <rect x="115" y="18" width="60" height="112" rx="22" fill="#232428" />
+                <path d="M145 122V178C145 196 158 208 176 208" stroke="#9d9ea3" stroke-width="26" stroke-linecap="round" />
+                <ellipse cx="268" cy="224" rx="112" ry="122" fill="#1e2024" stroke="rgba(255,255,255,0.14)" stroke-width="2" />
+                <ellipse cx="268" cy="224" rx="74" ry="82" fill="#101113" />
+              </svg>
+            </div>
+            <img src="images/macro.jpg" alt="Detalle de bisagra de titanio y almohadilla transpirable" onload="this.previousElementSibling.style.display='none'" onerror="this.style.display='none'" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-sm">
+      <div class="container quote-band">
+        <blockquote>“Los únicos over-ear que no se mueven en press banca inclinado y que no huelen a humedad a las tres semanas.”</blockquote>
+        <cite>Laura G. · Entrenamiento de fuerza, Valencia</cite>
+      </div>
+    </section>
+
+    <section class="band band-white">
+      <div class="container split">
+        <div>
+          <h2 class="title">Todo lo que viene en la caja.</h2>
+          <p class="lead">KORE Pulse Pro, estuche rígido ventilado para secar la humedad tras el entrenamiento, cable USB-C trenzado de 1,5 m y un par extra de almohadillas lavables.</p>
+          <div class="hero-actions">
+            <button class="pill-btn pill-dark" onclick="addMainProduct()">Añadir a la bolsa · 249 €</button>
+          </div>
+        </div>
+        <figure class="media-frame tall light-fallback">
+          <div class="fallback-plate" aria-hidden="true">
+            <svg viewBox="0 0 480 360" width="76%" fill="none">
+              <circle cx="155" cy="180" r="88" stroke="#222327" stroke-width="22" />
+              <rect x="285" y="84" width="128" height="156" rx="44" fill="#2a2b2f" />
+              <circle cx="349" cy="292" r="28" stroke="#222327" stroke-width="5" stroke-dasharray="6 4" />
+            </svg>
+          </div>
+          <img src="images/box.jpg" alt="Contenido de la caja de KORE Pulse Pro" onload="this.previousElementSibling.style.display='none'" onerror="this.style.display='none'" />
+        </figure>
       </div>
     </section>
   </main>
 
-  <!-- PÁGINA 2: PRODUCTO -->
+  <!-- PRODUCTO -->
   <main id="page-producto" class="page">
-    <section class="section">
-      <div class="container grid-2">
+    <section class="band">
+      <div class="container split">
         <div>
-          <div class="eyebrow">Despiece acústico interactivo</div>
-          <h1 class="h-lg">5 capas pensadas para el alto rendimiento.</h1>
-          <p class="lead">Pulsa cada capa para conocer el material y la función exacta dentro de cada copa.</p>
-          <div style="margin-top:24px;" id="layerButtons"></div>
-        </div>
-        <div class="card" id="layerDetail" style="padding:36px;">
-          <div class="eyebrow" id="layerTag">Capa 01</div>
-          <h3 id="layerTitle" style="font-size:36px;">Almohadillas magnéticas CoolWeave</h3>
-          <p id="layerDesc" style="margin-top:12px;font-size:15.5px;">Tejido técnico de malla fría con núcleo de espuma viscoelástica perforada. Se desmontan en 1 segundo para lavarlas a mano con agua tibia y se secan en menos de 2 horas.</p>
-          <div style="margin-top:24px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;">
-            <strong>KORE Pulse Pro · 249 €</strong>
-            <button class="btn btn-primary" onclick="addMainProduct()">Añadir a la bolsa</button>
+          <h1 class="title">KORE Pulse Pro</h1>
+          <p class="lead">Elige el acabado y revisa las cinco capas que protegen la acústica frente al sudor.</p>
+          <div class="swatch-row">
+            <button class="swatch-btn active" onclick="selectFinish('obsidiana', this)"><span class="swatch-dot" style="background:#151618"></span>Obsidiana Mate</button>
+            <button class="swatch-btn" onclick="selectFinish('titanio', this)"><span class="swatch-dot" style="background:#b9b6af"></span>Titanio Cepillado</button>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section paper">
-      <div class="container">
-        <div class="eyebrow">Especificaciones técnicas</div>
-        <h2 class="h-lg">Métricas de laboratorio.</h2>
-        <div class="grid-4">
-          <div class="card"><div class="stat-num">-46 dB</div><p>Cancelación híbrida adaptativa (6 micrófonos).</p></div>
-          <div class="card"><div class="stat-num">BT 5.4</div><p>Multipunto simultáneo móvil + reloj/portátil.</p></div>
-          <div class="card"><div class="stat-num">10 min</div><p>Carga rápida USB-C = 6 h de reproducción.</p></div>
-          <div class="card"><div class="stat-num">40 mm</div><p>Drivers dinámicos con diafragma de berilio.</p></div>
-        </div>
-        <table>
-          <tr><th>Parámetro</th><th>Detalle técnico</th></tr>
-          <tr><td>Respuesta en frecuencia</td><td>20 Hz – 40.000 Hz (Hi-Res inalámbrico LDAC / AAC / SBC)</td></tr>
-          <tr><td>Resistencia al agua y sudor</td><td>IPX7 en electrónica interna y sellado de puertos</td></tr>
-          <tr><td>Autonomía</td><td>60 h (ANC desactivado) · 42 h (ANC activado)</td></tr>
-          <tr><td>Peso</td><td>242 g con almohadillas CoolWeave instaladas</td></tr>
-          <tr><td>Contenido de la caja</td><td>KORE Pulse Pro, estuche rígido ventilado, cable USB-C trenzado, cable 3,5 mm, par extra de almohadillas lavables</td></tr>
-        </table>
-      </div>
-    </section>
-  </main>
-
-  <!-- PÁGINA 3: COMPARATIVA -->
-  <main id="page-comparativa" class="page">
-    <section class="section">
-      <div class="container">
-        <div class="eyebrow">Gama completa KORE</div>
-        <h1 class="h-lg">Comparativa directa.</h1>
-        <table>
-          <tr><th>Característica</th><th>KORE Pulse</th><th class="highlight-col">KORE Pulse Pro</th><th>KORE Studio</th></tr>
-          <tr><td>Precio</td><td>169 €</td><td class="highlight-col">249 €</td><td>329 €</td></tr>
-          <tr><td>Resistencia sudor</td><td>IPX5</td><td class="highlight-col">IPX7</td><td>IPX4</td></tr>
-          <tr><td>Cancelación ANC</td><td>-34 dB</td><td class="highlight-col">-46 dB adaptativa</td><td>-48 dB estudio</td></tr>
-          <tr><td>Autonomía (sin ANC)</td><td>45 h</td><td class="highlight-col">60 h</td><td>52 h</td></tr>
-          <tr><td>Almohadillas lavables</td><td>No</td><td class="highlight-col">Sí (magnéticas)</td><td>Cuero vegano</td></tr>
-          <tr><td>Peso</td><td>230 g</td><td class="highlight-col">242 g</td><td>278 g</td></tr>
-          <tr><td>Uso ideal</td><td>Cardio ligero</td><td class="highlight-col">Gimnasio, Fuerza y HIIT</td><td>Viaje y oficina</td></tr>
-        </table>
-
-        <div class="card" style="margin-top:36px;">
-          <div class="eyebrow">Recomendador rápido</div>
-          <h3 style="font-size:30px;">¿Cuál encaja con tu entrenamiento?</h3>
-          <div class="filter-row">
-            <button class="chip active" onclick="rec('fuerza', this)">Fuerza / Pesas</button>
-            <button class="chip" onclick="rec('hiit', this)">HIIT / CrossFit</button>
-            <button class="chip" onclick="rec('running', this)">Cinta / Running</button>
-            <button class="chip" onclick="rec('oficina', this)">Gimnasio + Oficina</button>
+          <p id="finishNote" class="hero-meta">Acabado seleccionado: Obsidiana Mate · 249 € IVA incluido</p>
+          <div class="hero-actions">
+            <button class="pill-btn pill-dark" onclick="addMainProduct()">Añadir a la bolsa · 249 €</button>
           </div>
-          <p id="recOut" style="margin-top:16px;font-size:15.5px;color:var(--obsidian);"><strong>Recomendación: KORE Pulse Pro (249 €).</strong> Su tensión calibrada evita que se muevan en press banca o peso muerto y sus 46 dB de ANC eliminan el ruido ambiente del gimnasio.</p>
+
+          <div class="layer-list" id="layerList"></div>
+        </div>
+        <div class="surface-box">
+          <h3 class="subtitle" id="layerTitle">Almohadillas magnéticas CoolWeave</h3>
+          <p id="layerDesc" class="muted" style="margin-top:14px; font-size:15.5px; line-height:1.65;">Tejido técnico de malla fría con núcleo de espuma viscoelástica perforada. Se desmontan en un segundo para lavarlas a mano con agua tibia y se secan en menos de dos horas.</p>
+          <figure class="media-frame tall" style="margin-top:28px;">
+            <div class="fallback-plate" aria-hidden="true"></div>
+            <img src="images/macro.jpg" alt="Detalle de construcción de KORE Pulse Pro" onload="this.previousElementSibling.style.display='none'" onerror="this.style.display='none'" />
+          </figure>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- PÁGINA 4: RESEÑAS -->
-  <main id="page-resenas" class="page">
-    <section class="section">
+  <!-- ESPECIFICACIONES -->
+  <main id="page-especificaciones" class="page">
+    <section class="band">
       <div class="container">
-        <div class="eyebrow">Opiniones verificadas</div>
-        <h1 class="h-lg">4,9 / 5 en 428 entrenamientos reales.</h1>
-        <div class="filter-row" id="reviewFilters">
-          <button class="chip active" data-cat="todos">Todas</button>
+        <h1 class="title">Especificaciones y comparativa.</h1>
+        <p class="lead">Datos medidos en sala con uso real frente a auriculares de calle e in-ear deportivos.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Parámetro</th>
+                <th class="col-focus">KORE Pulse Pro</th>
+                <th>Auriculares de calle</th>
+                <th>In-ear deportivos</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Resistencia al sudor</td>
+                <td class="col-focus">IP67</td>
+                <td>IPX4 o ninguna</td>
+                <td>IPX5 / IP67</td>
+              </tr>
+              <tr>
+                <td>Peso</td>
+                <td class="col-focus">248 g</td>
+                <td>250 – 385 g</td>
+                <td>10 – 14 g</td>
+              </tr>
+              <tr>
+                <td>Autonomía</td>
+                <td class="col-focus">52 h (38 h con ANC)</td>
+                <td>20 – 35 h</td>
+                <td>6 – 8 h por carga</td>
+              </tr>
+              <tr>
+                <td>Cancelación activa</td>
+                <td class="col-focus">42 dB adaptativa</td>
+                <td>35 – 45 dB</td>
+                <td>24 – 35 dB</td>
+              </tr>
+              <tr>
+                <td>Almohadillas lavables</td>
+                <td class="col-focus">Sí, magnéticas</td>
+                <td>No desmontables</td>
+                <td>Solo puntas</td>
+              </tr>
+              <tr>
+                <td>Precio</td>
+                <td class="col-focus">249 €</td>
+                <td>299 – 549 €</td>
+                <td>179 – 269 €</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="surface-box" style="margin-top:44px;">
+          <h3 class="subtitle">¿Encajan con tu entrenamiento?</h3>
+          <div class="chip-row">
+            <button class="chip active" onclick="showRec('fuerza', this)">Fuerza y pesas</button>
+            <button class="chip" onclick="showRec('crossfit', this)">CrossFit y HIIT</button>
+            <button class="chip" onclick="showRec('running', this)">Cinta y exterior</button>
+            <button class="chip" onclick="showRec('diario', this)">Gimnasio y oficina</button>
+          </div>
+          <p id="recText" style="margin-top:18px; font-size:15.5px; color:var(--ink);">Encajan por completo. La tensión progresiva de la diadema evita movimientos en press banca inclinado y peso muerto, y los 42 dB de cancelación silencian el entorno de la sala.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- OPINIONES -->
+  <main id="page-opiniones" class="page">
+    <section class="band">
+      <div class="container">
+        <h1 class="title">Opiniones de entrenamiento real.</h1>
+        <p class="lead">Experiencias recogidas tras varias semanas de uso en sala, box y exterior.</p>
+        <div class="chip-row" id="reviewFilters">
+          <button class="chip active" data-cat="todos">Todos</button>
           <button class="chip" data-cat="fuerza">Fuerza</button>
-          <button class="chip" data-cat="crossfit">CrossFit / HIIT</button>
+          <button class="chip" data-cat="crossfit">CrossFit</button>
           <button class="chip" data-cat="running">Running</button>
-          <button class="chip" data-cat="diario">Uso diario</button>
         </div>
-        <div class="grid-3" id="reviewsGrid"></div>
+        <div class="reviews-grid" id="reviewsGrid"></div>
       </div>
     </section>
   </main>
 
-  <!-- PÁGINA 5: SOPORTE -->
+  <!-- SOPORTE -->
   <main id="page-soporte" class="page">
-    <section class="section">
-      <div class="container grid-2" style="align-items:start;">
+    <section class="band">
+      <div class="container split" style="align-items:start;">
         <div>
-          <div class="eyebrow">Preguntas frecuentes</div>
-          <h1 class="h-lg">Soporte y garantía.</h1>
-          <div id="faqList" style="margin-top:20px;"></div>
+          <h1 class="title">Soporte y garantía.</h1>
+          <p class="lead">Tres años de cobertura ante defectos de fabricación, envío en 24 h y 30 días de prueba real en el gimnasio.</p>
+          <div class="faq-list" id="faqList"></div>
         </div>
-        <div class="card">
-          <div class="eyebrow">Contacto directo</div>
-          <h3 style="font-size:28px;">Escríbenos</h3>
-          <p>Respondemos en menos de 24 horas laborables.</p>
-          <form class="form-grid" onsubmit="submitSupport(event)">
-            <input required placeholder="Nombre" />
-            <input required type="email" placeholder="Correo electrónico" />
-            <select><option>Duda sobre talla o ajuste</option><option>Garantía y repuestos</option><option>Pedidos y envíos</option></select>
-            <textarea rows="4" required placeholder="¿En qué te podemos ayudar?"></textarea>
-            <button class="btn btn-primary" type="submit">Enviar consulta</button>
-            <div id="supportOk" style="font-size:13px;color:#1b6e42;display:none;">Consulta recibida correctamente. Te responderemos pronto.</div>
-          </form>
-        </div>
+        <figure class="media-frame tall light-fallback">
+          <div class="fallback-plate" aria-hidden="true"></div>
+          <img src="images/box.jpg" alt="Accesorios y estuche rígido de KORE Pulse Pro" onload="this.previousElementSibling.style.display='none'" onerror="this.style.display='none'" />
+        </figure>
       </div>
     </section>
 
-    <section class="section paper">
+    <section class="band band-white">
       <div class="container">
-        <div class="eyebrow">Repuestos y accesorios</div>
-        <h2 class="h-lg">Prolonga la vida de tus cascos.</h2>
-        <div class="grid-3">
-          <div class="card"><h3>Almohadillas CoolWeave</h3><p>Par de recambio magnético lavable compatible con Pulse y Pulse Pro.</p><div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;"><strong>29 €</strong><button class="btn btn-outline" style="padding:8px 14px;" onclick="addItem('pads','Almohadillas CoolWeave',29)">Añadir</button></div></div>
-          <div class="card"><h3>Estuche rígido ventilado</h3><p>Carcasa EVA perforada para secar la humedad tras el gimnasio.</p><div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;"><strong>39 €</strong><button class="btn btn-outline" style="padding:8px 14px;" onclick="addItem('case','Estuche rígido ventilado',39)">Añadir</button></div></div>
-          <div class="card"><h3>Cable trenzado USB-C</h3><p>Cable reforzado de 1,5 metros compatible con carga rápida.</p><div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;"><strong>19 €</strong><button class="btn btn-outline" style="padding:8px 14px;" onclick="addItem('cable','Cable trenzado USB-C',19)">Añadir</button></div></div>
+        <h2 class="title">Repuestos y accesorios.</h2>
+        <div class="acc-grid">
+          <div class="acc-card">
+            <div>
+              <h3 style="font-size:20px;">Almohadillas CoolWeave</h3>
+              <p class="muted" style="margin-top:8px; font-size:14.5px;">Par de recambio magnético y lavable.</p>
+            </div>
+            <div class="acc-row">
+              <strong>29 €</strong>
+              <button class="pill-btn pill-light" style="padding:8px 16px;" onclick="addItem('pads', 'Almohadillas CoolWeave', 29)">Añadir</button>
+            </div>
+          </div>
+          <div class="acc-card">
+            <div>
+              <h3 style="font-size:20px;">Estuche rígido ventilado</h3>
+              <p class="muted" style="margin-top:8px; font-size:14.5px;">Carcasa semirrígida microperforada para secado.</p>
+            </div>
+            <div class="acc-row">
+              <strong>39 €</strong>
+              <button class="pill-btn pill-light" style="padding:8px 16px;" onclick="addItem('case', 'Estuche rígido ventilado', 39)">Añadir</button>
+            </div>
+          </div>
+          <div class="acc-card">
+            <div>
+              <h3 style="font-size:20px;">Cable USB-C trenzado</h3>
+              <p class="muted" style="margin-top:8px; font-size:14.5px;">1,5 metros reforzado para carga rápida.</p>
+            </div>
+            <div class="acc-row">
+              <strong>19 €</strong>
+              <button class="pill-btn pill-light" style="padding:8px 16px;" onclick="addItem('cable', 'Cable USB-C trenzado', 19)">Añadir</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -470,162 +999,163 @@
     <div class="container">
       <div class="foot-grid">
         <div>
-          <div class="logo" style="color:#fff;margin-bottom:12px;"><span class="logo-dot"></span> KORE AUDIO</div>
-          <p>Ingeniería acústica minimalista creada para entrenar sin distracciones.</p>
+          <div class="wordmark" style="margin-bottom:12px;">KORE</div>
+          <p style="max-width:320px;">Auriculares inalámbricos diseñados para entrenar con claridad, silencio y durabilidad real.</p>
         </div>
         <div>
-          <h4>Navegación</h4>
+          <h4>Páginas</h4>
           <ul>
             <li><button onclick="go('inicio')">Inicio</button></li>
             <li><button onclick="go('producto')">Producto</button></li>
-            <li><button onclick="go('comparativa')">Comparativa</button></li>
-            <li><button onclick="go('resenas')">Reseñas</button></li>
+            <li><button onclick="go('especificaciones')">Especificaciones</button></li>
+            <li><button onclick="go('opiniones')">Opiniones</button></li>
             <li><button onclick="go('soporte')">Soporte</button></li>
           </ul>
         </div>
         <div>
-          <h4>Garantías</h4>
-          <ul><li>30 días de prueba real</li><li>3 años de garantía</li><li>Envío 24 h gratuito</li><li>Devolución sin coste</li></ul>
-        </div>
-        <div>
-          <h4>Novedades</h4>
-          <p style="margin-bottom:10px;">Código de bienvenida: <strong style="color:var(--accent);">GYM10</strong> (10% dto. demo).</p>
-          <input placeholder="tu@correo.com" style="background:#16181d;border-color:rgba(255,255,255,0.16);color:#fff;" />
+          <h4>Condiciones</h4>
+          <ul>
+            <li>Envío gratuito 24 – 48 h</li>
+            <li>30 días de prueba</li>
+            <li>Garantía de 3 años</li>
+            <li>Código demo: GYM10 (10%)</li>
+          </ul>
         </div>
       </div>
-      <div style="margin-top:20px;font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-        <span>© 2026 KORE Audio · Página demostrativa sin cobro real</span>
-        <span>Diseñado para máximo rendimiento</span>
+      <div class="foot-bottom">
+        <span>KORE Audio · Sitio demostrativo sin cobro real</span>
+        <span>Pulse Pro · 248 g · IP67 · 52 h</span>
       </div>
     </div>
   </footer>
 
-  <!-- Carrito lateral -->
+  <!-- Carrito -->
   <div class="overlay" id="overlay" onclick="closeCart()"></div>
-  <aside class="drawer" id="drawer">
+  <aside class="drawer" id="drawer" aria-label="Bolsa de compra">
     <div class="drawer-head">
-      <h3 class="serif" style="font-size:28px;">Tu bolsa</h3>
-      <button onclick="closeCart()" style="background:none;border:none;font-size:22px;">×</button>
+      <h3 style="font-size:20px; font-weight:600;">Tu bolsa</h3>
+      <button aria-label="Cerrar" onclick="closeCart()">×</button>
     </div>
     <div class="drawer-body" id="cartBody"></div>
     <div class="drawer-foot">
-      <div style="display:flex;gap:8px;">
-        <input id="promoInput" placeholder="Código (prueba GYM10)" />
-        <button class="btn btn-outline" style="padding:8px 14px;" onclick="applyPromo()">Aplicar</button>
+      <div class="promo-row">
+        <input id="promoInput" placeholder="Código (GYM10)" />
+        <button class="pill-btn pill-light" style="padding:8px 18px;" onclick="applyPromo()">Aplicar</button>
       </div>
       <div class="sum-line"><span>Subtotal</span><span id="sumSub">0 €</span></div>
-      <div class="sum-line"><span>Envío</span><span id="sumShip">Gratis</span></div>
-      <div class="sum-line" id="discRow" style="display:none;color:#1b6e42;"><span>Descuento GYM10 (10%)</span><span id="sumDisc">-0 €</span></div>
-      <div class="sum-line sum-total"><span>Total (IVA inc.)</span><span id="sumTotal">0 €</span></div>
-      <button class="btn btn-primary" onclick="demoCheckout()">Finalizar pedido (demo)</button>
-      <div id="checkoutMsg" style="font-size:12.5px;color:#1b6e42;display:none;text-align:center;">Pedido simulado confirmado. Gracias por probar KORE Audio.</div>
+      <div class="sum-line"><span>Envío</span><span>Gratis</span></div>
+      <div class="sum-line" id="discRow" style="display:none; color:#1f6f43;"><span>Descuento GYM10</span><span id="sumDisc">-0 €</span></div>
+      <div class="sum-line sum-total"><span>Total</span><span id="sumTotal">0 €</span></div>
+      <button class="pill-btn pill-dark" onclick="demoCheckout()">Finalizar pedido (demo)</button>
+      <p id="checkoutMsg" style="display:none; font-size:13px; color:#1f6f43; text-align:center;">Pedido simulado confirmado.</p>
     </div>
   </aside>
 
   <script>
     const FINISHES = {
-      obsidiana: { name: 'Obsidiana Mate', c1: '#2c2f36', c2: '#111317', b1: '#3a3d45', b2: '#17191f' },
-      titanio: { name: 'Titanio Claro', c1: '#e4e0d8', c2: '#a8a39a', b1: '#ebe8e2', b2: '#b6b1a8' },
-      bosque: { name: 'Verde Bosque', c1: '#38584a', c2: '#182821', b1: '#446858', b2: '#1f3229' }
+      obsidiana: 'Obsidiana Mate',
+      titanio: 'Titanio Cepillado'
     };
     let currentFinish = 'obsidiana';
-    function setFinish(id) {
+
+    function selectFinish(id, btn) {
       currentFinish = id;
-      const f = FINISHES[id];
-      document.getElementById('heroFinishName').textContent = f.name;
-      const bg = document.querySelector('#hpBand');
-      bg.children[0].setAttribute('stop-color', f.b1);
-      bg.children[1].setAttribute('stop-color', f.b2);
-      const cg = document.querySelector('#hpCup');
-      cg.children[0].setAttribute('stop-color', f.c1);
-      cg.children[1].setAttribute('stop-color', f.c2);
-      document.querySelectorAll('.swatch').forEach(b => b.classList.remove('active'));
-      const map = { obsidiana: 0, titanio: 1, bosque: 2 };
-      document.querySelectorAll('.swatch')[map[id]].classList.add('active');
+      btn.parentElement.querySelectorAll('.swatch-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('finishNote').textContent = `Acabado seleccionado: ${FINISHES[id]} · 249 € IVA incluido`;
     }
 
     function go(route) {
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      document.getElementById('page-' + route).classList.add('active');
-      document.querySelectorAll('#topNav button').forEach(b => b.classList.toggle('active', b.dataset.route === route));
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const target = document.getElementById('page-' + route);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('#desktopNav button').forEach(b => {
+        b.classList.toggle('active', b.dataset.route === route);
+      });
+      window.scrollTo({ top: 0, behavior: 'auto' });
     }
-    document.querySelectorAll('#topNav button').forEach(b => b.onclick = () => go(b.dataset.route));
+    document.querySelectorAll('#desktopNav button').forEach(b => {
+      b.onclick = () => go(b.dataset.route);
+    });
 
-    // Exploded layers
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    }
+
     const LAYERS = [
-      ['Capa 01', 'Almohadillas magnéticas CoolWeave', 'Tejido técnico de malla fría con núcleo de espuma viscoelástica perforada. Se desmontan en 1 segundo para lavarlas a mano con agua tibia y se secan en menos de 2 horas.'],
-      ['Capa 02', 'Rejilla hidrofóbica IPX7', 'Barrera acústica invisible que repele el sudor y la lluvia ligera sin alterar la respuesta en agudos ni la claridad vocal.'],
-      ['Capa 03', 'Transductor de berilio de 40 mm', 'Diafragma ultraligero de baja distorsión calibrado para graves firmes y medios nítidos incluso a volúmenes altos en salas ruidosas.'],
-      ['Capa 04', 'Matriz de 6 micrófonos ANC', 'Cancelación híbrida adaptativa de hasta 46 dB con modo transparencia instantáneo para escuchar avisos o hablar con tu compañero.'],
-      ['Capa 05', 'Chasis de titanio con tensión progresiva', 'Horquillas reforzadas y arco flexible de 242 g que mantiene un ajuste seguro en saltos, sprints y levantamientos pesados.']
+      ['Almohadillas magnéticas CoolWeave', 'Tejido técnico de malla fría con núcleo de espuma viscoelástica perforada. Se desmontan en un segundo para lavarlas a mano con agua tibia y se secan en menos de dos horas.'],
+      ['Membrana hidrofóbica IP67', 'Sellado acústico invisible que bloquea sudor y lluvia ligera sin apagar las frecuencias agudas ni la claridad de la voz.'],
+      ['Transductor dinámico de 40 mm', 'Diafragma rígido calibrado para graves firmes y medios limpios sin fatiga auditiva en sesiones largas.'],
+      ['Matriz de 6 micrófonos', 'Cancelación híbrida de hasta 42 dB con cambio inmediato a modo transparencia para conversaciones en sala.'],
+      ['Horquilla de titanio fresado', 'Estructura ligera mecanizada en una sola pieza que conserva su presión constante con el paso de los años.']
     ];
-    const lb = document.getElementById('layerButtons');
-    lb.innerHTML = LAYERS.map((l, i) => `<button class="layer-btn ${i===0?'active':''}" onclick="selectLayer(${i})"><span>${l[0]} · ${l[1]}</span><span>→</span></button>`).join('');
-    function selectLayer(i) {
-      document.querySelectorAll('.layer-btn').forEach((b, idx) => b.classList.toggle('active', idx === i));
-      document.getElementById('layerTag').textContent = LAYERS[i][0];
-      document.getElementById('layerTitle').textContent = LAYERS[i][1];
-      document.getElementById('layerDesc').textContent = LAYERS[i][2];
+    const layerList = document.getElementById('layerList');
+    layerList.innerHTML = LAYERS.map((l, i) => `
+      <button class="layer-item ${i === 0 ? 'active' : ''}" onclick="selectLayer(${i}, this)">
+        <span>${l[0]}</span>
+      </button>`).join('');
+    function selectLayer(i, btn) {
+      layerList.querySelectorAll('.layer-item').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('layerTitle').textContent = LAYERS[i][0];
+      document.getElementById('layerDesc').textContent = LAYERS[i][1];
     }
 
-    // Recommender
     const RECS = {
-      fuerza: '<strong>Recomendación: KORE Pulse Pro (249 €).</strong> Su tensión calibrada evita que se muevan en press banca o peso muerto y sus 46 dB de ANC eliminan el ruido ambiente del gimnasio.',
-      hiit: '<strong>Recomendación: KORE Pulse Pro (249 €).</strong> La certificación IPX7 y las almohadillas magnéticas lavables soportan sesiones intensas de sudor sin deterioro.',
-      running: '<strong>Recomendación: KORE Pulse (169 €).</strong> Más ligeros (230 g) y con modo transparencia pensado para exterior y cinta.',
-      oficina: '<strong>Recomendación: KORE Studio (329 €).</strong> Máximo aislamiento (-48 dB) y perfil sonoro plano para concentrarte en escritorio y entrenar después.'
+      fuerza: 'Encajan por completo. La tensión progresiva de la diadema evita movimientos en press banca inclinado y peso muerto, y los 42 dB de cancelación silencian el entorno de la sala.',
+      crossfit: 'Recomendados. El sellado IP67 y las almohadillas magnéticas lavables soportan sudoración intensa y permiten cambiarlas en segundos.',
+      running: 'Buena opción en cinta y exterior con clima templado. El modo transparencia mantiene presentes avisos y tráfico.',
+      diario: 'Funcionan bien en ambos entornos: 52 h de batería y conexión multipunto para pasar del portátil al móvil sin emparejar de nuevo.'
     };
-    function rec(k, btn) {
+    function showRec(key, btn) {
       btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
       btn.classList.add('active');
-      document.getElementById('recOut').innerHTML = RECS[k];
+      document.getElementById('recText').textContent = RECS[key];
     }
 
-    // Reviews
     const REVIEWS = [
-      { cat: 'crossfit', stars: '★★★★★', txt: 'Aguantan burpees, comba y saltos al cajón sin moverse un milímetro.', name: 'Marcos D.', place: 'CrossFit · Madrid' },
-      { cat: 'fuerza', stars: '★★★★★', txt: 'En press banca inclinado son los únicos over-ear que no se caen hacia atrás.', name: 'Laura G.', place: 'Fuerza · Valencia' },
-      { cat: 'running', stars: '★★★★☆', txt: 'Muy buen ajuste en cinta y el modo transparencia se escucha natural.', name: 'Andrés M.', place: 'Running · Sevilla' },
-      { cat: 'diario', stars: '★★★★★', txt: 'Conectarlos al portátil y al móvil a la vez funciona sin cortes.', name: 'Sofía R.', place: 'Diseño · Barcelona' },
-      { cat: 'fuerza', stars: '★★★★★', txt: 'El lavado de almohadillas es rapidísimo; parecen nuevos después de 3 meses.', name: 'Pablo T.', place: 'Powerlifting' },
-      { cat: 'crossfit', stars: '★★★★★', txt: 'La batería dura semanas enteras aunque entrene 6 días por semana.', name: 'Elena V.', place: 'HIIT · Bilbao' }
+      { cat: 'crossfit', txt: 'Aguantan burpees, comba y saltos al cajón sin moverse de su sitio.', name: 'Marcos D.', place: 'CrossFit, Madrid' },
+      { cat: 'fuerza', txt: 'En press banca inclinado son los únicos over-ear que no se deslizan hacia atrás.', name: 'Laura G.', place: 'Fuerza, Valencia' },
+      { cat: 'running', txt: 'Buen ajuste en cinta y el modo transparencia suena natural en exterior.', name: 'Andrés M.', place: 'Running, Sevilla' },
+      { cat: 'fuerza', txt: 'Quitar y aclarar las almohadillas lleva un minuto; siguen como nuevas tras tres meses.', name: 'Pablo T.', place: 'Powerlifting, Zaragoza' },
+      { cat: 'crossfit', txt: 'Entreno seis días por semana y solo los cargo cada tres o cuatro.', name: 'Elena V.', place: 'HIIT, Bilbao' },
+      { cat: 'running', txt: 'Cancelan el ruido de la máquina sin aislar por completo cuando necesito oír.', name: 'Sofía R.', place: 'Cardio, Barcelona' }
     ];
     function renderReviews(cat = 'todos') {
-      const list = cat === 'todos' ? REVIEWS : REVIEWS.filter(r => r.cat === cat);
-      document.getElementById('reviewsGrid').innerHTML = list.map(r => `
-        <div class="card"><div class="stars">${r.stars}</div><p>"${r.txt}"</p><div class="rev-meta"><strong>${r.name}</strong><span>${r.place}</span></div></div>`).join('');
+      const items = cat === 'todos' ? REVIEWS : REVIEWS.filter(r => r.cat === cat);
+      document.getElementById('reviewsGrid').innerHTML = items.map(r => `
+        <article class="review-card">
+          <p>“${r.txt}”</p>
+          <div class="review-meta"><strong>${r.name}</strong><span>${r.place}</span></div>
+        </article>`).join('');
     }
-    document.querySelectorAll('#reviewFilters .chip').forEach(c => c.onclick = () => {
-      document.querySelectorAll('#reviewFilters .chip').forEach(x => x.classList.remove('active'));
-      c.classList.add('active');
-      renderReviews(c.dataset.cat);
+    document.querySelectorAll('#reviewFilters .chip').forEach(c => {
+      c.onclick = () => {
+        document.querySelectorAll('#reviewFilters .chip').forEach(x => x.classList.remove('active'));
+        c.classList.add('active');
+        renderReviews(c.dataset.cat);
+      };
     });
     renderReviews();
 
-    // FAQ
     const FAQS = [
-      ['¿Se pueden lavar las almohadillas después de entrenar?', 'Sí. Las almohadillas CoolWeave son magnéticas: se retiran en un segundo, se aclaran con agua tibia y jabón neutro y se secan al aire en unas dos horas.'],
-      ['¿Sirven para sudoración intensa y lluvia?', 'Cuentan con sellado interno IPX7 en la electrónica y mallas hidrofóbicas en los micrófonos, diseñados para entrenamientos intensos y lluvia ligera.'],
-      ['¿Cuánto tarda el envío y cómo funciona la prueba de 30 días?', 'Entregamos en 24–48 horas laborables con envío gratuito. Si no te encajan en el gimnasio durante los primeros 30 días, gestionamos la recogida sin coste.'],
-      ['¿Puedo conectar el móvil y el ordenador a la vez?', 'Sí, Bluetooth 5.4 multipunto permite tener dos dispositivos enlazados simultáneamente y cambiar de audio al instante.'],
-      ['¿Qué cubre la garantía de 3 años?', 'Cubre cualquier defecto de fabricación en electrónica, batería, diadema y mecanismos de ajuste.']
+      ['¿Se pueden lavar las almohadillas?', 'Sí. Se separan por imán, se aclaran a mano con agua tibia y jabón neutro y se dejan secar al aire dos horas.'],
+      ['¿Resisten sudor intenso y lluvia?', 'Sí. Cuentan con sellado IP67 en la electrónica interna y mallas hidrofóbicas en micrófonos y puertos.'],
+      ['¿Cómo funciona la prueba de 30 días?', 'Recibes el pedido en 24–48 horas laborables y dispones de 30 días para probarlos en el gimnasio con devolución gratuita.'],
+      ['¿Permiten conectar dos dispositivos a la vez?', 'Sí. Bluetooth 5.4 multipunto mantiene enlazados móvil y ordenador o reloj de forma simultánea.']
     ];
     document.getElementById('faqList').innerHTML = FAQS.map((f, i) => `
-      <div class="faq-item ${i===0?'open':''}">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span>${f[0]}</span><span>+</span></button>
+      <div class="faq-item ${i === 0 ? 'open' : ''}">
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+          <span>${f[0]}</span>
+          <span>+</span>
+        </button>
         <div class="faq-a">${f[1]}</div>
       </div>`).join('');
 
-    function submitSupport(e) {
-      e.preventDefault();
-      document.getElementById('supportOk').style.display = 'block';
-      e.target.reset();
-    }
-
-    // Cart
     let cart = [];
     let promoActive = false;
+
     function openCart() {
       document.getElementById('overlay').classList.add('open');
       document.getElementById('drawer').classList.add('open');
@@ -636,37 +1166,42 @@
       document.getElementById('drawer').classList.remove('open');
     }
     function addMainProduct() {
-      const f = FINISHES[currentFinish].name;
-      addItem('kore-' + currentFinish, `KORE Pulse Pro (${f})`, 249);
+      addItem('kore-' + currentFinish, `KORE Pulse Pro (${FINISHES[currentFinish]})`, 249);
     }
     function addItem(id, name, price) {
       const found = cart.find(x => x.id === id);
-      if (found) found.qty++;
+      if (found) found.qty += 1;
       else cart.push({ id, name, price, qty: 1 });
       openCart();
     }
-    function chQty(id, d) {
+    function chQty(id, delta) {
       const item = cart.find(x => x.id === id);
       if (!item) return;
-      item.qty += d;
+      item.qty += delta;
       if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
       renderCart();
     }
     function applyPromo() {
-      const v = document.getElementById('promoInput').value.trim().toUpperCase();
-      promoActive = (v === 'GYM10');
+      promoActive = document.getElementById('promoInput').value.trim().toUpperCase() === 'GYM10';
       renderCart();
     }
     function renderCart() {
       const count = cart.reduce((s, x) => s + x.qty, 0);
-      document.getElementById('bagCount').textContent = count;
+      document.getElementById('bagCount').textContent = count > 0 ? ` (${count})` : '';
       const body = document.getElementById('cartBody');
       if (!cart.length) {
-        body.innerHTML = '<p style="color:var(--muted);padding:20px 0;">Tu bolsa está vacía.</p>';
+        body.innerHTML = '<p class="muted" style="padding:20px 0;">Tu bolsa está vacía.</p>';
       } else {
         body.innerHTML = cart.map(x => `
           <div class="cart-item">
-            <div><strong>${x.name}</strong><div class="qty"><button onclick="chQty('${x.id}',-1)">-</button><span>${x.qty}</span><button onclick="chQty('${x.id}',1)">+</button></div></div>
+            <div>
+              <strong>${x.name}</strong>
+              <div class="qty-row">
+                <button onclick="chQty('${x.id}', -1)">−</button>
+                <span>${x.qty}</span>
+                <button onclick="chQty('${x.id}', 1)">+</button>
+              </div>
+            </div>
             <strong>${(x.price * x.qty).toLocaleString('es-ES')} €</strong>
           </div>`).join('');
       }
@@ -680,7 +1215,11 @@
     function demoCheckout() {
       if (!cart.length) return;
       document.getElementById('checkoutMsg').style.display = 'block';
-      setTimeout(() => { cart = []; promoActive = false; renderCart(); }, 1800);
+      setTimeout(() => {
+        cart = [];
+        promoActive = false;
+        renderCart();
+      }, 1800);
     }
   </script>
 </body>
