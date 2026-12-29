@@ -45,7 +45,6 @@
       padding: 0 24px;
     }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -70,11 +69,7 @@
       border: none;
       padding: 0;
     }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-    }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
     .nav-links button {
       background: none;
       border: none;
@@ -85,14 +80,8 @@
       transition: color 0.18s ease;
     }
     .nav-links button:hover,
-    .nav-links button.active {
-      color: var(--ink);
-    }
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .nav-links button.active { color: var(--ink); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
     .pill-btn {
       display: inline-flex;
       align-items: center;
@@ -105,35 +94,13 @@
       transition: opacity 0.18s ease, background 0.18s ease, color 0.18s ease;
       white-space: nowrap;
     }
-    .pill-dark {
-      background: var(--ink);
-      color: #ffffff;
-    }
+    .pill-dark { background: var(--ink); color: #ffffff; }
     .pill-dark:hover { opacity: 0.86; }
-    .pill-light {
-      background: transparent;
-      color: var(--ink);
-      border-color: var(--line);
-    }
+    .pill-light { background: transparent; color: var(--ink); border-color: var(--line); }
     .pill-light:hover { border-color: var(--ink); }
-    .pill-white {
-      background: #ffffff;
-      color: var(--ink);
-      border-color: #ffffff;
-    }
+    .pill-white { background: #ffffff; color: var(--ink); border-color: #ffffff; }
     .pill-white:hover { opacity: 0.9; }
-    .pill-ghost-dark {
-      background: transparent;
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.28);
-    }
-    .pill-ghost-dark:hover { border-color: #ffffff; }
-
-    .bag-count {
-      margin-left: 6px;
-      font-size: 12px;
-      opacity: 0.8;
-    }
+    .bag-count { margin-left: 6px; font-size: 12px; opacity: 0.85; }
     .menu-btn {
       display: none;
       width: 40px;
@@ -162,7 +129,6 @@
     }
     .mobile-menu button:last-child { border-bottom: none; }
 
-    /* Pages */
     .page { display: none; }
     .page.active { display: block; }
     .band { padding: 88px 0; }
@@ -181,15 +147,9 @@
     .display { font-size: clamp(40px, 5.4vw, 66px); }
     .title { font-size: clamp(30px, 3.8vw, 46px); }
     .subtitle { font-size: clamp(22px, 2.4vw, 28px); letter-spacing: -0.02em; }
-    .lead {
-      font-size: 17px;
-      color: var(--ink-muted);
-      max-width: 500px;
-      margin-top: 18px;
-    }
+    .lead { font-size: 17px; color: var(--ink-muted); max-width: 500px; margin-top: 18px; }
     .muted { color: var(--ink-muted); }
 
-    /* Hero */
     .hero {
       padding: 56px 0 72px;
       display: grid;
@@ -197,20 +157,9 @@
       gap: 48px;
       align-items: center;
     }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 30px;
-    }
-    .hero-meta {
-      margin-top: 24px;
-      font-size: 13.5px;
-      color: var(--ink-soft);
-      letter-spacing: 0.01em;
-    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .hero-meta { margin-top: 24px; font-size: 13.5px; color: var(--ink-soft); }
 
-    /* Media frames */
     .media-frame {
       position: relative;
       border-radius: var(--radius-lg);
@@ -223,20 +172,9 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-    }
-    .media-frame .fallback-plate {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at 50% 35%, #2a2c31 0%, #101113 78%);
-    }
-    .media-frame.light-fallback .fallback-plate {
-      background: linear-gradient(135deg, #ece9e3 0%, #dad6ce 100%);
+      object-position: center;
     }
 
-    /* Metric strip */
     .metrics {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -245,45 +183,15 @@
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
     }
-    .metric-val {
-      font-size: clamp(32px, 4vw, 48px);
-      font-weight: 600;
-      letter-spacing: -0.03em;
-      line-height: 1;
-    }
-    .metric-label {
-      margin-top: 8px;
-      font-size: 14px;
-      color: var(--ink-muted);
-    }
+    .metric-val { font-size: clamp(32px, 4vw, 48px); font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
+    .metric-label { margin-top: 8px; font-size: 14px; color: var(--ink-muted); }
 
-    /* Pure typography 3-col */
-    .cols-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 40px;
-      margin-top: 44px;
-    }
-    .cols-3 h3 {
-      font-size: 20px;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      margin-bottom: 10px;
-    }
-    .cols-3 p {
-      font-size: 15px;
-      color: var(--ink-muted);
-      line-height: 1.6;
-    }
+    .cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 44px; }
+    .cols-3 h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 10px; }
+    .cols-3 p { font-size: 15px; color: var(--ink-muted); line-height: 1.6; }
 
-    .split {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 56px;
-      align-items: center;
-    }
+    .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; align-items: center; }
 
-    /* Dark showcase banner */
     .dark-banner {
       background: var(--dark);
       color: #ffffff;
@@ -293,347 +201,103 @@
       grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
       align-items: center;
     }
-    .dark-banner-copy {
-      padding: 60px 56px;
-    }
-    .dark-banner-copy p {
-      margin-top: 16px;
-      font-size: 16px;
-      color: var(--dark-muted);
-      max-width: 420px;
-    }
-    .dark-banner-media {
-      height: 100%;
-      min-height: 380px;
-      position: relative;
-      background: #141416;
-    }
-    .dark-banner-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .dark-banner-copy { padding: 60px 56px; }
+    .dark-banner-copy p { margin-top: 16px; font-size: 16px; color: var(--dark-muted); max-width: 420px; }
+    .dark-banner-media { height: 100%; min-height: 380px; background: #141416; }
+    .dark-banner-media img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 
-    /* Quote */
-    .quote-band {
-      text-align: center;
-      max-width: 760px;
-      margin: 0 auto;
-    }
-    .quote-band blockquote {
-      font-size: clamp(24px, 3vw, 36px);
-      font-weight: 500;
-      letter-spacing: -0.025em;
-      line-height: 1.24;
-    }
-    .quote-band cite {
-      display: block;
-      margin-top: 18px;
-      font-style: normal;
-      font-size: 14px;
-      color: var(--ink-soft);
-    }
+    .quote-band { text-align: center; max-width: 760px; margin: 0 auto; }
+    .quote-band blockquote { font-size: clamp(24px, 3vw, 36px); font-weight: 500; letter-spacing: -0.025em; line-height: 1.24; }
+    .quote-band cite { display: block; margin-top: 18px; font-style: normal; font-size: 14px; color: var(--ink-soft); }
 
-    /* Finish selector */
-    .swatch-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 22px;
-    }
+    .swatch-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
     .swatch-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      font-size: 13.5px;
-      font-weight: 500;
+      display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px;
+      border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 13.5px; font-weight: 500;
     }
     .swatch-btn.active { border-color: var(--ink); }
-    .swatch-dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      border: 1px solid rgba(0, 0, 0, 0.16);
-    }
+    .swatch-dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.16); }
 
-    /* Layers */
     .layer-list { margin-top: 28px; border-top: 1px solid var(--line); }
     .layer-item {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: none;
-      border: none;
-      border-bottom: 1px solid var(--line);
-      padding: 18px 0;
-      text-align: left;
-      font-size: 15px;
-      color: var(--ink-muted);
-      transition: color 0.18s ease;
+      width: 100%; display: flex; justify-content: space-between; align-items: center;
+      background: none; border: none; border-bottom: 1px solid var(--line); padding: 18px 0;
+      text-align: left; font-size: 15px; color: var(--ink-muted);
     }
-    .layer-item.active {
-      color: var(--ink);
-      font-weight: 600;
-    }
-    .surface-box {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 36px;
-    }
+    .layer-item.active { color: var(--ink); font-weight: 600; }
+    .surface-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 36px; }
 
-    /* Table */
     .table-wrap { overflow-x: auto; margin-top: 32px; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 580px;
-      font-size: 14.5px;
-    }
-    th, td {
-      padding: 16px 14px;
-      border-bottom: 1px solid var(--line);
-      text-align: left;
-    }
-    th {
-      font-size: 12px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-soft);
-    }
-    td.col-focus, th.col-focus {
-      background: var(--surface);
-      font-weight: 600;
-      color: var(--ink);
-    }
+    table { width: 100%; border-collapse: collapse; min-width: 580px; font-size: 14.5px; }
+    th, td { padding: 16px 14px; border-bottom: 1px solid var(--line); text-align: left; }
+    th { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); }
+    td.col-focus, th.col-focus { background: var(--surface); font-weight: 600; color: var(--ink); }
 
-    /* Filter chips */
     .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
-    .chip {
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: transparent;
-      font-size: 13.5px;
-      color: var(--ink-muted);
-    }
-    .chip.active {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: #ffffff;
-    }
+    .chip { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent; font-size: 13.5px; color: var(--ink-muted); }
+    .chip.active { background: var(--ink); border-color: var(--ink); color: #ffffff; }
 
-    /* Reviews */
-    .reviews-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      margin-top: 32px;
-    }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px; }
     .review-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md);
+      padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
     }
     .review-card p { font-size: 15px; line-height: 1.55; }
-    .review-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      color: var(--ink-soft);
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
-    }
+    .review-meta { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-soft); padding-top: 14px; border-top: 1px solid var(--line); }
 
-    /* FAQ */
     .faq-list { margin-top: 28px; border-top: 1px solid var(--line); }
     .faq-item { border-bottom: 1px solid var(--line); }
     .faq-q {
-      width: 100%;
-      background: none;
-      border: none;
-      padding: 20px 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      text-align: left;
-      font-size: 15.5px;
-      font-weight: 500;
+      width: 100%; background: none; border: none; padding: 20px 0;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      text-align: left; font-size: 15.5px; font-weight: 500;
     }
-    .faq-a {
-      display: none;
-      padding: 0 0 20px;
-      font-size: 14.5px;
-      color: var(--ink-muted);
-      max-width: 660px;
-    }
+    .faq-a { display: none; padding: 0 0 20px; font-size: 14.5px; color: var(--ink-muted); max-width: 660px; }
     .faq-item.open .faq-a { display: block; }
 
-    /* Accessories */
-    .acc-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      margin-top: 32px;
-    }
+    .acc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px; }
     .acc-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md);
+      padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
     }
-    .acc-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
-    }
+    .acc-row { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 1px solid var(--line); }
 
-    /* Drawer */
-    .overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(13, 13, 14, 0.45);
-      backdrop-filter: blur(4px);
-      z-index: 60;
-      display: none;
-    }
+    .overlay { position: fixed; inset: 0; background: rgba(13,13,14,0.45); backdrop-filter: blur(4px); z-index: 60; display: none; }
     .overlay.open { display: block; }
     .drawer {
-      position: fixed;
-      top: 0;
-      right: -440px;
-      width: min(420px, 100%);
-      height: 100%;
-      background: var(--surface);
-      z-index: 70;
-      padding: 28px 24px;
-      display: flex;
-      flex-direction: column;
-      transition: right 0.25s ease;
-      border-left: 1px solid var(--line);
+      position: fixed; top: 0; right: -440px; width: min(420px, 100%); height: 100%;
+      background: var(--surface); z-index: 70; padding: 28px 24px; display: flex; flex-direction: column;
+      transition: right 0.25s ease; border-left: 1px solid var(--line);
     }
     .drawer.open { right: 0; }
-    .drawer-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--line);
-    }
-    .drawer-head button {
-      background: none;
-      border: none;
-      font-size: 24px;
-      line-height: 1;
-      color: var(--ink-muted);
-    }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .drawer-head button { background: none; border: none; font-size: 24px; line-height: 1; color: var(--ink-muted); }
     .drawer-body { flex: 1; overflow-y: auto; padding: 16px 0; }
-    .cart-item {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--line);
-    }
+    .cart-item { display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
     .qty-row { display: inline-flex; align-items: center; gap: 10px; margin-top: 8px; }
-    .qty-row button {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      background: var(--canvas);
-      font-size: 14px;
-    }
-    .drawer-foot {
-      border-top: 1px solid var(--line);
-      padding-top: 16px;
-      display: grid;
-      gap: 12px;
-    }
+    .qty-row button { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); background: var(--canvas); font-size: 14px; }
+    .drawer-foot { border-top: 1px solid var(--line); padding-top: 16px; display: grid; gap: 12px; }
     .promo-row { display: flex; gap: 8px; }
-    .promo-row input {
-      flex: 1;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 10px 16px;
-      font-size: 14px;
-      background: var(--canvas);
-    }
+    .promo-row input { flex: 1; border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; font-size: 14px; background: var(--canvas); }
     .sum-line { display: flex; justify-content: space-between; font-size: 14px; color: var(--ink-muted); }
     .sum-total { font-size: 17px; font-weight: 600; color: var(--ink); padding-top: 4px; }
 
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 56px 0 40px;
-      font-size: 13.5px;
-      color: var(--ink-muted);
-    }
-    .foot-grid {
-      display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr;
-      gap: 32px;
-      padding-bottom: 32px;
-      border-bottom: 1px solid var(--line);
-    }
-    footer h4 {
-      font-size: 12px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink);
-      margin-bottom: 14px;
-    }
+    footer { border-top: 1px solid var(--line); padding: 56px 0 40px; font-size: 13.5px; color: var(--ink-muted); }
+    .foot-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 32px; padding-bottom: 32px; border-bottom: 1px solid var(--line); }
+    footer h4 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink); margin-bottom: 14px; }
     footer ul { list-style: none; display: grid; gap: 8px; }
     footer ul button { background: none; border: none; color: var(--ink-muted); font-size: 13.5px; }
     footer ul button:hover { color: var(--ink); }
-    .foot-bottom {
-      padding-top: 20px;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 12.5px;
-      color: var(--ink-soft);
-    }
+    .foot-bottom { padding-top: 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 12.5px; color: var(--ink-soft); }
 
     @media (max-width: 960px) {
-      .hero,
-      .split,
-      .dark-banner {
-        grid-template-columns: 1fr;
-      }
+      .hero, .split, .dark-banner { grid-template-columns: 1fr; }
       .dark-banner-copy { padding: 40px 28px; }
       .dark-banner-media { min-height: 280px; }
-      .cols-3,
-      .reviews-grid,
-      .acc-grid,
-      .foot-grid {
-        grid-template-columns: 1fr;
-        gap: 24px;
-      }
+      .cols-3, .reviews-grid, .acc-grid, .foot-grid { grid-template-columns: 1fr; gap: 24px; }
       .metrics { gap: 20px; }
       .band { padding: 64px 0; }
     }
-
     @media (max-width: 720px) {
       .nav-links { display: none; }
       .menu-btn { display: inline-flex; }
@@ -643,6 +307,10 @@
       .surface-box { padding: 24px; }
     }
   </style>
+  <script src="img-hero.js"></script>
+  <script src="img-gym.js"></script>
+  <script src="img-macro.js"></script>
+  <script src="img-box.js"></script>
 </head>
 <body>
   <header>
@@ -673,7 +341,6 @@
     </div>
   </header>
 
-  <!-- INICIO -->
   <main id="page-inicio" class="page active">
     <section class="container hero">
       <div>
@@ -685,23 +352,8 @@
         </div>
         <p class="hero-meta">Titanio cepillado · IP67 · 52 h de batería · Envío gratuito en 24 h</p>
       </div>
-
       <figure class="media-frame">
-        <div class="fallback-plate" aria-hidden="true">
-          <svg viewBox="0 0 560 350" width="76%" fill="none">
-            <ellipse cx="280" cy="306" rx="140" ry="16" fill="rgba(0,0,0,0.45)" />
-            <path d="M168 188C164 82 214 40 280 40C346 40 396 82 392 188" stroke="#2f3136" stroke-width="26" stroke-linecap="round" />
-            <path d="M196 92C220 62 248 50 280 50C312 50 340 62 364 92" stroke="rgba(255,255,255,0.16)" stroke-width="2.5" stroke-linecap="round" />
-            <path d="M168 176L173 218M392 176L387 218" stroke="#8e9094" stroke-width="8" stroke-linecap="round" />
-            <ellipse cx="186" cy="236" rx="44" ry="60" fill="#121316" />
-            <ellipse cx="168" cy="236" rx="34" ry="54" fill="#23252a" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" />
-            <ellipse cx="160" cy="236" rx="16" ry="26" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" />
-            <ellipse cx="374" cy="236" rx="44" ry="60" fill="#121316" />
-            <ellipse cx="392" cy="236" rx="34" ry="54" fill="#23252a" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" />
-            <ellipse cx="400" cy="236" rx="16" ry="26" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" />
-          </svg>
-        </div>
-        <img src="images/hero.jpg" alt="KORE Pulse Pro en estudio" onload="this.previousElementSibling.style.display='none'" onerror="this.style.display='none'" />
+        <img data-kore-img="hero" alt="KORE Pulse Pro vista de estudio" />
       </figure>
     </section>
 
@@ -744,18 +396,8 @@
 
     <section class="band band-white">
       <div class="container split">
-        <figure class="media-frame tall light-fallback">
-          <div class="fallback-plate" aria-hidden="true">
-            <svg viewBox="0 0 480 360" width="68%" fill="none">
-              <rect x="60" y="60" width="360" height="240" rx="16" fill="#c7c2b9" />
-              <circle cx="240" cy="145" r="44" fill="#232426" />
-              <path d="M196 146C196 112 216 92 240 92C264 92 284 112 284 146" stroke="#111112" stroke-width="10" stroke-linecap="round" />
-              <rect x="184" y="138" width="18" height="32" rx="8" fill="#111112" />
-              <rect x="278" y="138" width="18" height="32" rx="8" fill="#111112" />
-              <path d="M170 296C174 236 202 204 240 204C278 204 306 236 310 296" fill="#2b2c30" />
-            </svg>
-          </div>
-          <img src="images/gym.jpg" alt="Atleta entrenando con KORE Pulse Pro" onload="this.previousElementSibling.style.display='none'" onerror="this.style.display='none'" />
+        <figure class="media-frame tall">
+          <img data-kore-img="gym" alt="Atleta entrenando con KORE Pulse Pro" />
         </figure>
         <div>
           <h2 class="title">Seis días a la semana. Una carga al mes.</h2>
@@ -778,15 +420,7 @@
             </div>
           </div>
           <div class="dark-banner-media">
-            <div class="fallback-plate" aria-hidden="true">
-              <svg viewBox="0 0 460 360" width="80%" fill="none">
-                <rect x="115" y="18" width="60" height="112" rx="22" fill="#232428" />
-                <path d="M145 122V178C145 196 158 208 176 208" stroke="#9d9ea3" stroke-width="26" stroke-linecap="round" />
-                <ellipse cx="268" cy="224" rx="112" ry="122" fill="#1e2024" stroke="rgba(255,255,255,0.14)" stroke-width="2" />
-                <ellipse cx="268" cy="224" rx="74" ry="82" fill="#101113" />
-              </svg>
-            </div>
-            <img src="images/macro.jpg" alt="Detalle de bisagra de titanio y almohadilla transpirable" onload="this.previousElementSibling.style.display='none'" onerror="this.style.display='none'" />
+            <img data-kore-img="macro" alt="Detalle de bisagra de titanio y almohadilla transpirable" />
           </div>
         </div>
       </div>
@@ -808,21 +442,13 @@
             <button class="pill-btn pill-dark" onclick="addMainProduct()">Añadir a la bolsa · 249 €</button>
           </div>
         </div>
-        <figure class="media-frame tall light-fallback">
-          <div class="fallback-plate" aria-hidden="true">
-            <svg viewBox="0 0 480 360" width="76%" fill="none">
-              <circle cx="155" cy="180" r="88" stroke="#222327" stroke-width="22" />
-              <rect x="285" y="84" width="128" height="156" rx="44" fill="#2a2b2f" />
-              <circle cx="349" cy="292" r="28" stroke="#222327" stroke-width="5" stroke-dasharray="6 4" />
-            </svg>
-          </div>
-          <img src="images/box.jpg" alt="Contenido de la caja de KORE Pulse Pro" onload="this.previousElementSibling.style.display='none'" onerror="this.style.display='none'" />
+        <figure class="media-frame tall">
+          <img data-kore-img="box" alt="Contenido de la caja de KORE Pulse Pro" />
         </figure>
       </div>
     </section>
   </main>
 
-  <!-- PRODUCTO -->
   <main id="page-producto" class="page">
     <section class="band">
       <div class="container split">
@@ -837,22 +463,19 @@
           <div class="hero-actions">
             <button class="pill-btn pill-dark" onclick="addMainProduct()">Añadir a la bolsa · 249 €</button>
           </div>
-
           <div class="layer-list" id="layerList"></div>
         </div>
         <div class="surface-box">
           <h3 class="subtitle" id="layerTitle">Almohadillas magnéticas CoolWeave</h3>
           <p id="layerDesc" class="muted" style="margin-top:14px; font-size:15.5px; line-height:1.65;">Tejido técnico de malla fría con núcleo de espuma viscoelástica perforada. Se desmontan en un segundo para lavarlas a mano con agua tibia y se secan en menos de dos horas.</p>
           <figure class="media-frame tall" style="margin-top:28px;">
-            <div class="fallback-plate" aria-hidden="true"></div>
-            <img src="images/macro.jpg" alt="Detalle de construcción de KORE Pulse Pro" onload="this.previousElementSibling.style.display='none'" onerror="this.style.display='none'" />
+            <img data-kore-img="macro" alt="Detalle de construcción de KORE Pulse Pro" />
           </figure>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ESPECIFICACIONES -->
   <main id="page-especificaciones" class="page">
     <section class="band">
       <div class="container">
@@ -869,46 +492,15 @@
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>Resistencia al sudor</td>
-                <td class="col-focus">IP67</td>
-                <td>IPX4 o ninguna</td>
-                <td>IPX5 / IP67</td>
-              </tr>
-              <tr>
-                <td>Peso</td>
-                <td class="col-focus">248 g</td>
-                <td>250 – 385 g</td>
-                <td>10 – 14 g</td>
-              </tr>
-              <tr>
-                <td>Autonomía</td>
-                <td class="col-focus">52 h (38 h con ANC)</td>
-                <td>20 – 35 h</td>
-                <td>6 – 8 h por carga</td>
-              </tr>
-              <tr>
-                <td>Cancelación activa</td>
-                <td class="col-focus">42 dB adaptativa</td>
-                <td>35 – 45 dB</td>
-                <td>24 – 35 dB</td>
-              </tr>
-              <tr>
-                <td>Almohadillas lavables</td>
-                <td class="col-focus">Sí, magnéticas</td>
-                <td>No desmontables</td>
-                <td>Solo puntas</td>
-              </tr>
-              <tr>
-                <td>Precio</td>
-                <td class="col-focus">249 €</td>
-                <td>299 – 549 €</td>
-                <td>179 – 269 €</td>
-              </tr>
+              <tr><td>Resistencia al sudor</td><td class="col-focus">IP67</td><td>IPX4 o ninguna</td><td>IPX5 / IP67</td></tr>
+              <tr><td>Peso</td><td class="col-focus">248 g</td><td>250 – 385 g</td><td>10 – 14 g</td></tr>
+              <tr><td>Autonomía</td><td class="col-focus">52 h (38 h con ANC)</td><td>20 – 35 h</td><td>6 – 8 h por carga</td></tr>
+              <tr><td>Cancelación activa</td><td class="col-focus">42 dB adaptativa</td><td>35 – 45 dB</td><td>24 – 35 dB</td></tr>
+              <tr><td>Almohadillas lavables</td><td class="col-focus">Sí, magnéticas</td><td>No desmontables</td><td>Solo puntas</td></tr>
+              <tr><td>Precio</td><td class="col-focus">249 €</td><td>299 – 549 €</td><td>179 – 269 €</td></tr>
             </tbody>
           </table>
         </div>
-
         <div class="surface-box" style="margin-top:44px;">
           <h3 class="subtitle">¿Encajan con tu entrenamiento?</h3>
           <div class="chip-row">
@@ -923,7 +515,6 @@
     </section>
   </main>
 
-  <!-- OPINIONES -->
   <main id="page-opiniones" class="page">
     <section class="band">
       <div class="container">
@@ -940,7 +531,6 @@
     </section>
   </main>
 
-  <!-- SOPORTE -->
   <main id="page-soporte" class="page">
     <section class="band">
       <div class="container split" style="align-items:start;">
@@ -949,46 +539,26 @@
           <p class="lead">Tres años de cobertura ante defectos de fabricación, envío en 24 h y 30 días de prueba real en el gimnasio.</p>
           <div class="faq-list" id="faqList"></div>
         </div>
-        <figure class="media-frame tall light-fallback">
-          <div class="fallback-plate" aria-hidden="true"></div>
-          <img src="images/box.jpg" alt="Accesorios y estuche rígido de KORE Pulse Pro" onload="this.previousElementSibling.style.display='none'" onerror="this.style.display='none'" />
+        <figure class="media-frame tall">
+          <img data-kore-img="box" alt="Accesorios y estuche rígido de KORE Pulse Pro" />
         </figure>
       </div>
     </section>
-
     <section class="band band-white">
       <div class="container">
         <h2 class="title">Repuestos y accesorios.</h2>
         <div class="acc-grid">
           <div class="acc-card">
-            <div>
-              <h3 style="font-size:20px;">Almohadillas CoolWeave</h3>
-              <p class="muted" style="margin-top:8px; font-size:14.5px;">Par de recambio magnético y lavable.</p>
-            </div>
-            <div class="acc-row">
-              <strong>29 €</strong>
-              <button class="pill-btn pill-light" style="padding:8px 16px;" onclick="addItem('pads', 'Almohadillas CoolWeave', 29)">Añadir</button>
-            </div>
+            <div><h3 style="font-size:20px;">Almohadillas CoolWeave</h3><p class="muted" style="margin-top:8px; font-size:14.5px;">Par de recambio magnético y lavable.</p></div>
+            <div class="acc-row"><strong>29 €</strong><button class="pill-btn pill-light" style="padding:8px 16px;" onclick="addItem('pads', 'Almohadillas CoolWeave', 29)">Añadir</button></div>
           </div>
           <div class="acc-card">
-            <div>
-              <h3 style="font-size:20px;">Estuche rígido ventilado</h3>
-              <p class="muted" style="margin-top:8px; font-size:14.5px;">Carcasa semirrígida microperforada para secado.</p>
-            </div>
-            <div class="acc-row">
-              <strong>39 €</strong>
-              <button class="pill-btn pill-light" style="padding:8px 16px;" onclick="addItem('case', 'Estuche rígido ventilado', 39)">Añadir</button>
-            </div>
+            <div><h3 style="font-size:20px;">Estuche rígido ventilado</h3><p class="muted" style="margin-top:8px; font-size:14.5px;">Carcasa semirrígida microperforada para secado.</p></div>
+            <div class="acc-row"><strong>39 €</strong><button class="pill-btn pill-light" style="padding:8px 16px;" onclick="addItem('case', 'Estuche rígido ventilado', 39)">Añadir</button></div>
           </div>
           <div class="acc-card">
-            <div>
-              <h3 style="font-size:20px;">Cable USB-C trenzado</h3>
-              <p class="muted" style="margin-top:8px; font-size:14.5px;">1,5 metros reforzado para carga rápida.</p>
-            </div>
-            <div class="acc-row">
-              <strong>19 €</strong>
-              <button class="pill-btn pill-light" style="padding:8px 16px;" onclick="addItem('cable', 'Cable USB-C trenzado', 19)">Añadir</button>
-            </div>
+            <div><h3 style="font-size:20px;">Cable USB-C trenzado</h3><p class="muted" style="margin-top:8px; font-size:14.5px;">1,5 metros reforzado para carga rápida.</p></div>
+            <div class="acc-row"><strong>19 €</strong><button class="pill-btn pill-light" style="padding:8px 16px;" onclick="addItem('cable', 'Cable USB-C trenzado', 19)">Añadir</button></div>
           </div>
         </div>
       </div>
@@ -1029,7 +599,6 @@
     </div>
   </footer>
 
-  <!-- Carrito -->
   <div class="overlay" id="overlay" onclick="closeCart()"></div>
   <aside class="drawer" id="drawer" aria-label="Bolsa de compra">
     <div class="drawer-head">
@@ -1052,35 +621,30 @@
   </aside>
 
   <script>
-    const FINISHES = {
-      obsidiana: 'Obsidiana Mate',
-      titanio: 'Titanio Cepillado'
-    };
-    let currentFinish = 'obsidiana';
+    if (window.KORE_IMGS) {
+      document.querySelectorAll('img[data-kore-img]').forEach(el => {
+        const key = el.getAttribute('data-kore-img');
+        if (window.KORE_IMGS[key]) el.src = window.KORE_IMGS[key];
+      });
+    }
 
+    const FINISHES = { obsidiana: 'Obsidiana Mate', titanio: 'Titanio Cepillado' };
+    let currentFinish = 'obsidiana';
     function selectFinish(id, btn) {
       currentFinish = id;
       btn.parentElement.querySelectorAll('.swatch-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       document.getElementById('finishNote').textContent = `Acabado seleccionado: ${FINISHES[id]} · 249 € IVA incluido`;
     }
-
     function go(route) {
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
       const target = document.getElementById('page-' + route);
       if (target) target.classList.add('active');
-      document.querySelectorAll('#desktopNav button').forEach(b => {
-        b.classList.toggle('active', b.dataset.route === route);
-      });
+      document.querySelectorAll('#desktopNav button').forEach(b => b.classList.toggle('active', b.dataset.route === route));
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
-    document.querySelectorAll('#desktopNav button').forEach(b => {
-      b.onclick = () => go(b.dataset.route);
-    });
-
-    function toggleMobileMenu() {
-      document.getElementById('mobileMenu').classList.toggle('open');
-    }
+    document.querySelectorAll('#desktopNav button').forEach(b => b.onclick = () => go(b.dataset.route));
+    function toggleMobileMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
 
     const LAYERS = [
       ['Almohadillas magnéticas CoolWeave', 'Tejido técnico de malla fría con núcleo de espuma viscoelástica perforada. Se desmontan en un segundo para lavarlas a mano con agua tibia y se secan en menos de dos horas.'],
@@ -1090,10 +654,7 @@
       ['Horquilla de titanio fresado', 'Estructura ligera mecanizada en una sola pieza que conserva su presión constante con el paso de los años.']
     ];
     const layerList = document.getElementById('layerList');
-    layerList.innerHTML = LAYERS.map((l, i) => `
-      <button class="layer-item ${i === 0 ? 'active' : ''}" onclick="selectLayer(${i}, this)">
-        <span>${l[0]}</span>
-      </button>`).join('');
+    layerList.innerHTML = LAYERS.map((l, i) => `<button class="layer-item ${i===0?'active':''}" onclick="selectLayer(${i},this)"><span>${l[0]}</span></button>`).join('');
     function selectLayer(i, btn) {
       layerList.querySelectorAll('.layer-item').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
@@ -1123,18 +684,12 @@
     ];
     function renderReviews(cat = 'todos') {
       const items = cat === 'todos' ? REVIEWS : REVIEWS.filter(r => r.cat === cat);
-      document.getElementById('reviewsGrid').innerHTML = items.map(r => `
-        <article class="review-card">
-          <p>“${r.txt}”</p>
-          <div class="review-meta"><strong>${r.name}</strong><span>${r.place}</span></div>
-        </article>`).join('');
+      document.getElementById('reviewsGrid').innerHTML = items.map(r => `<article class="review-card"><p>“${r.txt}”</p><div class="review-meta"><strong>${r.name}</strong><span>${r.place}</span></div></article>`).join('');
     }
-    document.querySelectorAll('#reviewFilters .chip').forEach(c => {
-      c.onclick = () => {
-        document.querySelectorAll('#reviewFilters .chip').forEach(x => x.classList.remove('active'));
-        c.classList.add('active');
-        renderReviews(c.dataset.cat);
-      };
+    document.querySelectorAll('#reviewFilters .chip').forEach(c => c.onclick = () => {
+      document.querySelectorAll('#reviewFilters .chip').forEach(x => x.classList.remove('active'));
+      c.classList.add('active');
+      renderReviews(c.dataset.cat);
     });
     renderReviews();
 
@@ -1144,67 +699,33 @@
       ['¿Cómo funciona la prueba de 30 días?', 'Recibes el pedido en 24–48 horas laborables y dispones de 30 días para probarlos en el gimnasio con devolución gratuita.'],
       ['¿Permiten conectar dos dispositivos a la vez?', 'Sí. Bluetooth 5.4 multipunto mantiene enlazados móvil y ordenador o reloj de forma simultánea.']
     ];
-    document.getElementById('faqList').innerHTML = FAQS.map((f, i) => `
-      <div class="faq-item ${i === 0 ? 'open' : ''}">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">
-          <span>${f[0]}</span>
-          <span>+</span>
-        </button>
-        <div class="faq-a">${f[1]}</div>
-      </div>`).join('');
+    document.getElementById('faqList').innerHTML = FAQS.map((f, i) => `<div class="faq-item ${i===0?'open':''}"><button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span>${f[0]}</span><span>+</span></button><div class="faq-a">${f[1]}</div></div>`).join('');
 
     let cart = [];
     let promoActive = false;
-
-    function openCart() {
-      document.getElementById('overlay').classList.add('open');
-      document.getElementById('drawer').classList.add('open');
-      renderCart();
-    }
-    function closeCart() {
-      document.getElementById('overlay').classList.remove('open');
-      document.getElementById('drawer').classList.remove('open');
-    }
-    function addMainProduct() {
-      addItem('kore-' + currentFinish, `KORE Pulse Pro (${FINISHES[currentFinish]})`, 249);
-    }
+    function openCart() { document.getElementById('overlay').classList.add('open'); document.getElementById('drawer').classList.add('open'); renderCart(); }
+    function closeCart() { document.getElementById('overlay').classList.remove('open'); document.getElementById('drawer').classList.remove('open'); }
+    function addMainProduct() { addItem('kore-' + currentFinish, `KORE Pulse Pro (${FINISHES[currentFinish]})`, 249); }
     function addItem(id, name, price) {
       const found = cart.find(x => x.id === id);
       if (found) found.qty += 1;
       else cart.push({ id, name, price, qty: 1 });
       openCart();
     }
-    function chQty(id, delta) {
+    function chQty(id, d) {
       const item = cart.find(x => x.id === id);
       if (!item) return;
-      item.qty += delta;
+      item.qty += d;
       if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
       renderCart();
     }
-    function applyPromo() {
-      promoActive = document.getElementById('promoInput').value.trim().toUpperCase() === 'GYM10';
-      renderCart();
-    }
+    function applyPromo() { promoActive = document.getElementById('promoInput').value.trim().toUpperCase() === 'GYM10'; renderCart(); }
     function renderCart() {
       const count = cart.reduce((s, x) => s + x.qty, 0);
       document.getElementById('bagCount').textContent = count > 0 ? ` (${count})` : '';
       const body = document.getElementById('cartBody');
-      if (!cart.length) {
-        body.innerHTML = '<p class="muted" style="padding:20px 0;">Tu bolsa está vacía.</p>';
-      } else {
-        body.innerHTML = cart.map(x => `
-          <div class="cart-item">
-            <div>
-              <strong>${x.name}</strong>
-              <div class="qty-row">
-                <button onclick="chQty('${x.id}', -1)">−</button>
-                <span>${x.qty}</span>
-                <button onclick="chQty('${x.id}', 1)">+</button>
-              </div>
-            </div>
-            <strong>${(x.price * x.qty).toLocaleString('es-ES')} €</strong>
-          </div>`).join('');
-      }
+      if (!cart.length) body.innerHTML = '<p class="muted" style="padding:20px 0;">Tu bolsa está vacía.</p>';
+      else body.innerHTML = cart.map(x => `<div class="cart-item"><div><strong>${x.name}</strong><div class="qty-row"><button onclick="chQty('${x.id}',-1)">−</button><span>${x.qty}</span><button onclick="chQty('${x.id}',1)">+</button></div></div><strong>${(x.price*x.qty).toLocaleString('es-ES')} €</strong></div>`).join('');
       const sub = cart.reduce((s, x) => s + x.price * x.qty, 0);
       const disc = promoActive ? Math.round(sub * 0.1) : 0;
       document.getElementById('sumSub').textContent = `${sub.toLocaleString('es-ES')} €`;
@@ -1215,11 +736,7 @@
     function demoCheckout() {
       if (!cart.length) return;
       document.getElementById('checkoutMsg').style.display = 'block';
-      setTimeout(() => {
-        cart = [];
-        promoActive = false;
-        renderCart();
-      }, 1800);
+      setTimeout(() => { cart = []; promoActive = false; renderCart(); }, 1800);
     }
   </script>
 </body>
